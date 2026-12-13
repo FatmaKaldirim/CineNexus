@@ -19,6 +19,7 @@ dist/
 build/
 
 # Logs
+logs/
 *.log
 
 # IDE
@@ -32,6 +33,7 @@ Thumbs.db
 # Raw and processed data
 data/raw/
 data/processed/
+*.tsv.gz
 
 # AI model cache
 .cache/
