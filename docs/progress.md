@@ -1,10 +1,14 @@
-# Son tamamlanan aşama 3.10 — MusicBrainz
+# Son tamamlanan aşama 3.11 — Spotify API Entegrasyonu ve Film Müziklerinin İlişkilendirilmesi
 
-16 Aralık 2026 · [Yol haritası](roadmap.md) · [Sorun listesi](known_issues.md)
+16 Aralık 2026 · [Teknik belge](spotify_integration.md) · [Yol haritası](roadmap.md)
 
-MusicBrainz ilk sürümünün ardından onaylanan toplu MBID sorgulaması, çalışma özeti, veri kalitesi ve çevrimdışı testler tamamlandı. 3.11 için kaynak kapsamı doğrulaması ve kullanıcı onayı bekleniyor.
+3.10 kapanışı 1.021 testti. 33 yeni sentetik test ile 1.054 geçti, 0 başarısız, 7 atlandı. Ayrı Spotify canlı kontrolü geçti. Dört filmde albüm ve parça bağlantıları eşleşti. 13 başarılı HTTP denemesi, bir token ve sıfır retry. Canlı hata gözlenmedi. Katalog içerikleri saklanmadı.
 
-## Son doğrulama
+etl/clients/spotify_client.py ve etl/extract/spotify_extractor.py eklendi. tests/test_spotify_client.py, tests/test_spotify_extractor.py, tests/integration/test_spotify_live.py ve docs/spotify_integration.md oluşturuldu. Config, ortamlar, entegrasyon marker kaydı ve altı hafıza belgesi güncellendi. Token yenileme, arama, detaylar, bağlantılar ve ISRC aday kanıtı destekleniyor.
+
+3.12 başlamadı. Kullanıcı onayı ve öğretici mod bekleniyor. Özgün ana planda Transform 4. aşamadır. Kullanıcının belirttiği 3.12 öğrenme sınırı korunur.
+
+## 3.10 doğrulaması
 
 Proje kökünde MusicBrainz test dosyası 61 başarılı test verdi. Tam Pytest koşusunda ve DNS ile soket erişimi engellenen ayrı koşuda 1.021 test geçti, 0 başarısız, 6 atlandı. Atlananlar TMDb, Open Library, Google Books, Wikidata ve MusicBrainz canlı testleri ile gerçek yerel IMDb arşiv testiydi. Bu kapanışın doğrulaması çevrimdışıydı.
 
@@ -60,4 +64,4 @@ Kullanıcı dört alt görevi onayladı. Başlangıç Git çalışma ağacı tem
 - [x] Kaynağa özgü kalite kontrolleri. MBID, sanatçı kredisi, baskı ve baskı grubu, kayıt, süre, tarih hassasiyeti, medya, parça ve JSON yapısı denetimleri eklendi. Kabul edilen ham değerler korunuyor.
 - [x] Kapsamlı çevrimdışı testler ve sonuç kaydı. 47 sentetik Pytest vakası eklendi. Mükerrer ve geçersiz girdiler, gerçek deneme ve retry sayaçları, hata ve kısmi başarı, tarih hassasiyeti ve bozuk yanıtlar doğrulandı.
 
-Kapanışta `etl/clients/musicbrainz_client.py`, `etl/extract/musicbrainz_extractor.py`, `tests/test_musicbrainz.py` ve 3.10 durumunu izleyen beş proje belgesi güncellendi. Açık işletim konuları [sorun listesinde](known_issues.md) kayıtlı. 3.11 kapsamı özgün plan ve kullanıcı onayıyla belirlenir.
+Kapanışta `etl/clients/musicbrainz_client.py`, `etl/extract/musicbrainz_extractor.py`, `tests/test_musicbrainz.py` ve 3.10 durumunu izleyen beş proje belgesi güncellendi. Açık işletim konuları [sorun listesinde](known_issues.md) kayıtlı. 3.11 kapsamı daha sonra kullanıcı tarafından doğrulandı.

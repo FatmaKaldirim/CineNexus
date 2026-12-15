@@ -16,4 +16,9 @@ Durumlar mevcut kod, entegrasyon belgeleri ve kullanıcı talimatlarına dayanı
 | Testler | Sentetik varsayılan koşu, gerçek erişim için marker ve bayrak | Tekrarlanabilirlik ve kota | Her koşuda canlı erişim | Ağsız regresyon | Servis değişimleri ayrı doğrulanmalı | Uygulandı |
 | Öğrenme | 3.12 ile kullanıcı uygulamalı dönüşüm yapacak | Pandas ve veri işleme becerileri | Baştan sona otomatik geliştirme | Kullanıcı aktif katılır | Her adımda uygulama zamanı gerekir | [Kullanıcı talimatı](../AGENTS.md) |
 
-Yeni mimari seçimleri kullanıcı onayı olmadan kesinleştirme. Şema, eşleşme algoritması, model ve kimlik doğrulama yöntemi açık konulardır.
+Yeni mimari seçimleri kullanıcı onayı olmadan kesinleştirme. Şema, eşleşme algoritması, model ve kimlik doğrulama yöntemi açık konulardır.
+
+
+## 3.11 — Spotify erişimi
+
+Uygulandı. Kullanıcı verisi gerekmediği için kullanıcı OAuth akışı yerine Client Credentials seçildi. Token bellekte, iki host ayrı ve bütçe ortak. Kişisel kitaplığa erişilemez. Kalıcı katalog kopyası yerine yerel aday kontrolü kullanılır. Bu tercih saklama riskini azaltır ve tekrar sorgu gerektirebilir. [Ayrıntılar](spotify_integration.md)

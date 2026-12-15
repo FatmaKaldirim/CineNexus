@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | Yüksek | Kapandı | [MusicBrainz](musicbrainz_integration.md) toplu MBID, çalışma özeti ve kalite kontrolleri tamamlandı | 3.10 | 47 yeni sentetik test vakası ve tam çevrimdışı koşular geçti |
 | Orta | İzleniyor | MusicBrainz önce yoğunluk hatası verdi. Önceki iki GET başarılıydı. Canlı doğrulama release arama ve detayla sınırlı | Onaylı canlı doğrulama | Dört varlık türü sentetik testlerde kapsandı. Canlı kapsam ileride ayrıca değerlendirilir |
-| Yüksek | Kapsam açık | 3.11 kaynağının adı belgelerde yok. Spotify’ın geçmiş bağlantı testi uygulama entegrasyonunu kanıtlamaz | 3.11 öncesi | Orijinal plan veya kullanıcıyla kapsamı doğrula |
+| Orta | İzleniyor | 3.11 Spotify kapsamı doğrulandı. Dashboard katmanı, tekil albüm ve sanatçı erişimi canlı doğrulanmadı | Yayın öncesi | Gerekli erişim ve güncel kullanım haklarını kontrol et |
 | Orta | Doğrulama bekliyor | [Open Library](open_library_integration.md) çoklu aday düzeltmesi sonrası yalnızca bileşenler tekrar denendi | 3.7 takibi | İzinli ayrı koşuda tam canlı sonucu kaydet |
 | Yüksek | Açık | [Google Books](google_books_integration.md) aynı Volume için 722 ve 720 sayfa, başka kayıtta sıfır. Türkçe filtrede farklı diller | 3.12 ve sonrası | Ham değerleri koruyarak kullanıcıyla kalite ve tercih kurallarını test et |
 | Yüksek | Açık | Dune için Open Library örneğinde OL893414W, Wikidata P648 alanında OL893415W, OL893461W ve OL893527W var. Pride and Prejudice arama ve eser tarihleri farklı | Eşleştirme aşaması | Eser, baskı ve veri kaynağını ayır. Çelişkiyi belgeleyip doğrula |
@@ -19,4 +19,4 @@
 | Düşük | Tarihsel bilgi | data_sources.md MusicBrainz için beklemede, data_mapping.md IMDb için işleme bekliyor diyor | Belge bakımı | Güncel kanıt için ilerleme ve entegrasyon kayıtlarını kullan |
 | Orta | Ertelendi | Temizleme, normalizasyon, birleşim, NumPy, MongoDB ve kullanıcı katmanları | 3.12 ve sonrası | Öğrenme protokolüyle ayrı aşamalarda ele al |
 
-Gerçek servis testlerini sorun listesi nedeniyle kendiliğinden etkinleştirme. Kaynak ve aşama bazında güncel talebi izle.
+Gerçek servis testlerini sorun listesi nedeniyle kendiliğinden etkinleştirme. Kaynak ve aşama bazında güncel talebi izle.

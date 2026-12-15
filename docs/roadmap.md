@@ -33,7 +33,18 @@
     - [x] Toplu çalışma özeti.
     - [x] Kaynağa özgü kalite kontrolleri.
     - [x] Kapsamlı çevrimdışı testler ve sonuç kaydı.
-  - [ ] 3.11 — Başlanmadı. 3.10 tamamlandı ve kullanıcı onayı bekleniyor. Kaynağı özgün plandan doğrula. Spotify ve Box Office Mojo için sıra kesinleşmedi.
+  - [x] 3.11 — Spotify API Entegrasyonu ve Film Müziklerinin İlişkilendirilmesi
+    - [x] Proje hafızasını ve kapsamı güncelle.
+    - [x] Resmî erişim koşullarını ve Client Credentials akışını doğrula.
+    - [x] SpotifyClient arama ve detay metotlarını geliştir.
+    - [x] SpotifyExtractor kaynak alanlarını ve eksik verileri yönet.
+    - [x] Film müziği adaylarını ve ISRC kanıtını ayır.
+    - [x] Spotify bağlantılarını tür ve kimlikle denetle.
+    - [x] Config ve ortam ayarlarını doğrula.
+    - [x] Çevrimdışı testleri ve regresyon kontrollerini çalıştır.
+    - [x] Dört film için sınırlı canlı doğrulama yap ve sonucu kaydet.
+    - [x] Türkçe teknik belgeyi oluştur.
+    - [x] Sonuçları proje hafızasına işle.
   - [ ] 3.12 — Başlanmadı. Kaynak toplama sonrasında kullanıcıyla Pandas uygulamalarına başla.
 
 ## Öğrenme ve sonraki kapsam

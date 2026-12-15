@@ -173,6 +173,25 @@ class Config:
         "GOOGLE_BOOKS_BASE_URL", "https://www.googleapis.com/books/v1"
     )
 
+    SPOTIFY_MAX_HTTP_ATTEMPTS = _read_number("SPOTIFY_MAX_HTTP_ATTEMPTS", 40)
+    SPOTIFY_LIVE_TEST_ENABLED = _read_bool("SPOTIFY_LIVE_TEST_ENABLED", False)
+    SPOTIFY_LIVE_TEST_MAX_REQUESTS = _read_number("SPOTIFY_LIVE_TEST_MAX_REQUESTS", 15)
+
+    @classmethod
+    def validate_spotify(cls) -> None:
+        """Require application credentials only for Spotify."""
+        if (cls.SPOTIFY_BASE_URL != "https://api.spotify.com/v1"
+                or cls.SPOTIFY_TOKEN_URL != "https://accounts.spotify.com/api/token"
+                or type(cls.SPOTIFY_LIVE_TEST_ENABLED) is not bool):
+            raise ConfigurationError("Invalid Spotify configuration.")
+        for value in (cls.SPOTIFY_CLIENT_ID, cls.SPOTIFY_CLIENT_SECRET):
+            if not isinstance(value, str) or not value.isascii() or not value.isalnum():
+                raise ConfigurationError("Missing or invalid Spotify credentials.")
+        for value, cap in ((cls.SPOTIFY_MAX_HTTP_ATTEMPTS, 500),
+                           (cls.SPOTIFY_LIVE_TEST_MAX_REQUESTS, 15)):
+            if type(value) is not int or not 1 <= value <= cap:
+                raise ConfigurationError("Invalid Spotify request limit.")
+
     SPOTIFY_CLIENT_ID = os.getenv("SPOTIFY_CLIENT_ID", "")
     SPOTIFY_CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET", "")
     SPOTIFY_BASE_URL = os.getenv(

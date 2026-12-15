@@ -10,3 +10,4 @@ def pytest_configure(config: pytest.Config) -> None:
     config.addinivalue_line("markers", "google_books_live: bounded Books GET checks")
     config.addinivalue_line("markers", "wikidata_live: bounded WDQS verification")
     config.addinivalue_line("markers", "musicbrainz_live: public MusicBrainz metadata")
+    config.addinivalue_line("markers", "spotify_live: bounded Spotify catalog check")
