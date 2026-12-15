@@ -114,6 +114,60 @@ class Config:
         "OPEN_LIBRARY_COVERS_URL", "https://covers.openlibrary.org"
     )
 
+    OPEN_LIBRARY_USER_AGENT = os.getenv("OPEN_LIBRARY_USER_AGENT", "CineNexus/1.0")
+    OPEN_LIBRARY_REQUESTS_PER_SECOND = _read_number(
+        "OPEN_LIBRARY_REQUESTS_PER_SECOND", 1.0
+    )
+    OPEN_LIBRARY_SEARCH_LIMIT = _read_number("OPEN_LIBRARY_SEARCH_LIMIT", 20)
+    OPEN_LIBRARY_MAX_PAGES = _read_number("OPEN_LIBRARY_MAX_PAGES", 5)
+    OPEN_LIBRARY_MAX_EDITIONS = _read_number("OPEN_LIBRARY_MAX_EDITIONS", 20)
+    OPEN_LIBRARY_MAX_AUTHORS = _read_number("OPEN_LIBRARY_MAX_AUTHORS", 5)
+    OPEN_LIBRARY_MAX_AUTHOR_WORKS = _read_number(
+        "OPEN_LIBRARY_MAX_AUTHOR_WORKS", 20
+    )
+    OPEN_LIBRARY_DEFAULT_EXTRACTION_PROFILE = os.getenv(
+        "OPEN_LIBRARY_DEFAULT_EXTRACTION_PROFILE", "standard"
+    ).strip().lower()
+    OPEN_LIBRARY_MAX_HTTP_ATTEMPTS_PER_RUN = _read_number(
+        "OPEN_LIBRARY_MAX_HTTP_ATTEMPTS_PER_RUN", 100
+    )
+    OPEN_LIBRARY_LIVE_TEST_ENABLED = _read_bool(
+        "OPEN_LIBRARY_LIVE_TEST_ENABLED", False
+    )
+    OPEN_LIBRARY_LIVE_TEST_MAX_REQUESTS = _read_number(
+        "OPEN_LIBRARY_LIVE_TEST_MAX_REQUESTS", 15
+    )
+
+    GOOGLE_BOOKS_REQUESTS_PER_SECOND = _read_number(
+        "GOOGLE_BOOKS_REQUESTS_PER_SECOND", 2.0
+    )
+    GOOGLE_BOOKS_SEARCH_LIMIT = _read_number(
+        "GOOGLE_BOOKS_SEARCH_LIMIT", 20
+    )
+    GOOGLE_BOOKS_MAX_PAGES = _read_number(
+        "GOOGLE_BOOKS_MAX_PAGES", 5
+    )
+    GOOGLE_BOOKS_DEFAULT_EXTRACTION_PROFILE = os.getenv(
+        "GOOGLE_BOOKS_DEFAULT_EXTRACTION_PROFILE", "standard"
+    )
+    GOOGLE_BOOKS_DEFAULT_PRINT_TYPE = os.getenv(
+        "GOOGLE_BOOKS_DEFAULT_PRINT_TYPE", "books"
+    )
+    GOOGLE_BOOKS_DEFAULT_ORDER_BY = os.getenv(
+        "GOOGLE_BOOKS_DEFAULT_ORDER_BY", "relevance"
+    )
+    GOOGLE_BOOKS_MAX_ISBN_CANDIDATES = _read_number(
+        "GOOGLE_BOOKS_MAX_ISBN_CANDIDATES", 5
+    )
+    GOOGLE_BOOKS_MAX_HTTP_ATTEMPTS_PER_RUN = _read_number(
+        "GOOGLE_BOOKS_MAX_HTTP_ATTEMPTS_PER_RUN", 100
+    )
+    GOOGLE_BOOKS_LIVE_TEST_ENABLED = _read_bool(
+        "GOOGLE_BOOKS_LIVE_TEST_ENABLED", False
+    )
+    GOOGLE_BOOKS_LIVE_TEST_MAX_REQUESTS = _read_number(
+        "GOOGLE_BOOKS_LIVE_TEST_MAX_REQUESTS", 15
+    )
     GOOGLE_BOOKS_API_KEY = os.getenv("GOOGLE_BOOKS_API_KEY", "")
     GOOGLE_BOOKS_BASE_URL = os.getenv(
         "GOOGLE_BOOKS_BASE_URL", "https://www.googleapis.com/books/v1"
@@ -128,6 +182,33 @@ class Config:
         "SPOTIFY_TOKEN_URL", "https://accounts.spotify.com/api/token"
     )
 
+    WIKIDATA_USER_AGENT = os.getenv(
+        "WIKIDATA_USER_AGENT", "CineNexus/1.0"
+    )
+    WIKIDATA_REQUESTS_PER_SECOND = _read_number(
+        "WIKIDATA_REQUESTS_PER_SECOND", 1.0
+    )
+    WIKIDATA_DEFAULT_LANGUAGES = os.getenv(
+        "WIKIDATA_DEFAULT_LANGUAGES", "tr,en"
+    )
+    WIKIDATA_DEFAULT_EXTRACTION_PROFILE = os.getenv(
+        "WIKIDATA_DEFAULT_EXTRACTION_PROFILE", "standard"
+    )
+    WIKIDATA_BATCH_SIZE = _read_number(
+        "WIKIDATA_BATCH_SIZE", 10
+    )
+    WIKIDATA_MAX_RESULTS = _read_number(
+        "WIKIDATA_MAX_RESULTS", 50
+    )
+    WIKIDATA_MAX_HTTP_ATTEMPTS_PER_RUN = _read_number(
+        "WIKIDATA_MAX_HTTP_ATTEMPTS_PER_RUN", 50
+    )
+    WIKIDATA_LIVE_TEST_ENABLED = _read_bool(
+        "WIKIDATA_LIVE_TEST_ENABLED", False
+    )
+    WIKIDATA_LIVE_TEST_MAX_REQUESTS = _read_number(
+        "WIKIDATA_LIVE_TEST_MAX_REQUESTS", 10
+    )
     WIKIDATA_BASE_URL = os.getenv(
         "WIKIDATA_BASE_URL", "https://www.wikidata.org"
     )
@@ -135,6 +216,8 @@ class Config:
         "WIKIDATA_SPARQL_URL", "https://query.wikidata.org/sparql"
     )
 
+    MUSICBRAINZ_LIVE_TEST_ENABLED = _read_bool("MUSICBRAINZ_LIVE_TEST_ENABLED", False)
+    MUSICBRAINZ_MAX_HTTP_ATTEMPTS = _read_number("MUSICBRAINZ_MAX_HTTP_ATTEMPTS", 30)
     MUSICBRAINZ_BASE_URL = os.getenv(
         "MUSICBRAINZ_BASE_URL", "https://musicbrainz.org/ws/2"
     )
@@ -217,6 +300,97 @@ class Config:
             )
 
     @classmethod
+    def validate_wikidata(cls) -> None:
+        """Validate only public WDQS settings."""
+        import re
+
+        if (cls.WIKIDATA_BASE_URL != "https://www.wikidata.org"
+                or cls.WIKIDATA_SPARQL_URL != "https://query.wikidata.org/sparql"):
+            raise ConfigurationError("Invalid Wikidata endpoint.")
+        agent = cls.WIKIDATA_USER_AGENT
+        if (not isinstance(agent, str) or not agent.isascii()
+                or not agent.isprintable() or not agent.strip() or len(agent) > 256):
+            raise ConfigurationError("Invalid Wikidata User-Agent.")
+        langs = cls.WIKIDATA_DEFAULT_LANGUAGES
+        if not isinstance(langs, str) or not re.fullmatch(
+            r"[a-z]{2,3}(?:,[a-z]{2,3}){0,4}", langs
+        ):
+            raise ConfigurationError("Invalid Wikidata languages.")
+        rate = cls.WIKIDATA_REQUESTS_PER_SECOND
+        if type(rate) not in (int, float) or not 0.01 <= rate <= 1:
+            raise ConfigurationError("Invalid Wikidata rate.")
+        for key, maximum in (("BATCH_SIZE", 20), ("MAX_RESULTS", 200),
+                             ("MAX_HTTP_ATTEMPTS_PER_RUN", 500),
+                             ("LIVE_TEST_MAX_REQUESTS", 10)):
+            value = getattr(cls, "WIKIDATA_" + key)
+            if type(value) is not int or not 1 <= value <= maximum:
+                raise ConfigurationError(f"Invalid WIKIDATA_{key}.")
+        if cls.WIKIDATA_DEFAULT_EXTRACTION_PROFILE not in ("basic", "standard", "full"):
+            raise ConfigurationError("Invalid Wikidata profile.")
+        if type(cls.WIKIDATA_LIVE_TEST_ENABLED) is not bool:
+            raise ConfigurationError("Invalid Wikidata live flag.")
+
+    @classmethod
+    def validate_google_books(cls) -> None:
+        """Validate local limits independently of other services."""
+        rate = cls.GOOGLE_BOOKS_REQUESTS_PER_SECOND
+        if type(rate) not in (int, float) or not 0.01 <= rate <= 2:
+            raise ConfigurationError("Invalid Google Books request rate.")
+        for suffix, maximum in (
+            ("SEARCH_LIMIT", 40), ("MAX_PAGES", 20),
+            ("MAX_ISBN_CANDIDATES", 40), ("MAX_HTTP_ATTEMPTS_PER_RUN", 1000),
+            ("LIVE_TEST_MAX_REQUESTS", 15),
+        ):
+            value = getattr(cls, "GOOGLE_BOOKS_" + suffix)
+            if type(value) is not int or not 1 <= value <= maximum:
+                raise ConfigurationError(f"Invalid GOOGLE_BOOKS_{suffix}.")
+        if type(cls.GOOGLE_BOOKS_LIVE_TEST_ENABLED) is not bool:
+            raise ConfigurationError("Invalid Google Books live flag.")
+        if cls.GOOGLE_BOOKS_DEFAULT_EXTRACTION_PROFILE not in (
+            "basic", "standard", "full"
+        ):
+            raise ConfigurationError("Invalid Google Books default profile.")
+        if cls.GOOGLE_BOOKS_DEFAULT_PRINT_TYPE not in ("all", "books", "magazines"):
+            raise ConfigurationError("Invalid Google Books print type.")
+        if cls.GOOGLE_BOOKS_DEFAULT_ORDER_BY not in ("newest", "relevance"):
+            raise ConfigurationError("Invalid Google Books order.")
+
+    @classmethod
+    def validate_open_library(cls) -> None:
+        """Validate Open Library settings without requiring other API keys."""
+        rate = cls.OPEN_LIBRARY_REQUESTS_PER_SECOND
+        if type(rate) not in {int, float} or not 0.01 <= rate <= 1:
+            raise ConfigurationError(
+                "OPEN_LIBRARY_REQUESTS_PER_SECOND must be between 0.01 and 1."
+            )
+        for name, maximum in (
+            ("OPEN_LIBRARY_SEARCH_LIMIT", 100),
+            ("OPEN_LIBRARY_MAX_PAGES", 20),
+            ("OPEN_LIBRARY_MAX_EDITIONS", 100),
+            ("OPEN_LIBRARY_MAX_AUTHORS", 20),
+            ("OPEN_LIBRARY_MAX_AUTHOR_WORKS", 100),
+            ("OPEN_LIBRARY_MAX_HTTP_ATTEMPTS_PER_RUN", 1000),
+            ("OPEN_LIBRARY_LIVE_TEST_MAX_REQUESTS", 15),
+        ):
+            value = getattr(cls, name)
+            if type(value) is not int or not 1 <= value <= maximum:
+                raise ConfigurationError(f"{name} must be between 1 and {maximum}.")
+        agent = cls.OPEN_LIBRARY_USER_AGENT
+        if (
+            not isinstance(agent, str)
+            or not 1 <= len(agent) <= 256
+            or not agent.strip()
+            or any(not 32 <= ord(char) <= 126 for char in agent)
+        ):
+            raise ConfigurationError("OPEN_LIBRARY_USER_AGENT must be printable ASCII.")
+        if cls.OPEN_LIBRARY_DEFAULT_EXTRACTION_PROFILE not in (
+            "basic", "standard", "full"
+        ):
+            raise ConfigurationError("Invalid Open Library default profile.")
+        if type(cls.OPEN_LIBRARY_LIVE_TEST_ENABLED) is not bool:
+            raise ConfigurationError("OPEN_LIBRARY_LIVE_TEST_ENABLED must be a boolean.")
+
+    @classmethod
     def validate_logging(cls) -> None:
         """Validate the ETL logging settings without opening handlers."""
         levels = {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}
@@ -255,6 +429,9 @@ class Config:
         cls.validate_logging()
         cls.validate_tmdb()
         cls.validate_imdb()
+        cls.validate_open_library()
+        cls.validate_google_books()
+        cls.validate_wikidata()
 
         required_settings = (
             "TMDB_ACCESS_TOKEN",

@@ -37,3 +37,6 @@ data/processed/
 
 # AI model cache
 .cache/
+
+# Temporary files
+*.tmp

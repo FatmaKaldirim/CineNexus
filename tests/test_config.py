@@ -9,6 +9,8 @@ from unittest.mock import patch
 
 import pytest
 
+from etl.utils.exceptions import ConfigurationError
+
 _CONFIG_PATH = Path(__file__).resolve().parents[1] / "etl" / "config.py"
 
 
@@ -340,3 +342,67 @@ def test_invalid_imdb_boolean(
 ) -> None:
     with pytest.raises(ValueError, match=key):
         config_loader(environment={key: "unknown"})
+
+
+@pytest.mark.parametrize(("name", "value"), [
+    ("OPEN_LIBRARY_REQUESTS_PER_SECOND", float("nan")),
+    ("OPEN_LIBRARY_REQUESTS_PER_SECOND", float("inf")),
+    ("OPEN_LIBRARY_REQUESTS_PER_SECOND", 0),
+    ("OPEN_LIBRARY_REQUESTS_PER_SECOND", 3),
+    ("OPEN_LIBRARY_REQUESTS_PER_SECOND", True),
+    ("OPEN_LIBRARY_USER_AGENT", ""),
+    ("OPEN_LIBRARY_USER_AGENT", "CineNexus\r\nInvalid"),
+    ("OPEN_LIBRARY_USER_AGENT", "CineNexus/ç"),
+    ("OPEN_LIBRARY_SEARCH_LIMIT", 0),
+    ("OPEN_LIBRARY_MAX_PAGES", 21),
+    ("OPEN_LIBRARY_MAX_EDITIONS", 101),
+    ("OPEN_LIBRARY_MAX_AUTHORS", 21),
+    ("OPEN_LIBRARY_MAX_AUTHOR_WORKS", 101),
+    ("OPEN_LIBRARY_DEFAULT_EXTRACTION_PROFILE", "custom"),
+    ("OPEN_LIBRARY_MAX_HTTP_ATTEMPTS_PER_RUN", 1001),
+    ("OPEN_LIBRARY_LIVE_TEST_ENABLED", "false"),
+    ("OPEN_LIBRARY_LIVE_TEST_MAX_REQUESTS", 16),
+])
+def test_open_library_config_rejects_invalid_settings(config_loader, monkeypatch, name, value):
+    config = config_loader()
+    monkeypatch.setattr(config, name, value)
+    with pytest.raises(ConfigurationError):
+        config.validate_open_library()
+
+
+def test_open_library_config_is_independent(config_loader):
+    config = config_loader()
+    assert config.TMDB_ACCESS_TOKEN == config.GOOGLE_BOOKS_API_KEY == ""
+    assert config.SPOTIFY_CLIENT_SECRET == ""
+    assert config.OPEN_LIBRARY_LIVE_TEST_ENABLED is False
+    assert config.validate_open_library() is None
+
+@pytest.mark.parametrize("suffix,value", [
+    ("REQUESTS_PER_SECOND", float("nan")), ("REQUESTS_PER_SECOND", float("inf")),
+    ("REQUESTS_PER_SECOND", 0), ("SEARCH_LIMIT", 41), ("SEARCH_LIMIT", True),
+    ("MAX_PAGES", 0), ("MAX_ISBN_CANDIDATES", -1), ("LIVE_TEST_MAX_REQUESTS", 16),
+    ("DEFAULT_ORDER_BY", "oldest"), ("DEFAULT_PRINT_TYPE", "movie"),
+    ("DEFAULT_EXTRACTION_PROFILE", "custom"), ("LIVE_TEST_ENABLED", "false"),
+    ("MAX_HTTP_ATTEMPTS_PER_RUN", 0),
+])
+def test_books_limits(config_loader, suffix, value):
+    config = config_loader()
+    config.validate_google_books()
+    setattr(config, "GOOGLE_BOOKS_" + suffix, value)
+    with pytest.raises(ConfigurationError):
+        config.validate_google_books()
+
+@pytest.mark.parametrize("key,bad", [
+    ("USER_AGENT", "x\ny"), ("SPARQL_URL", "https://example.org/sparql"),
+    ("BASE_URL", "http://www.wikidata.org"), ("REQUESTS_PER_SECOND", float("nan")),
+    ("REQUESTS_PER_SECOND", float("inf")), ("REQUESTS_PER_SECOND", 0),
+    ("BATCH_SIZE", True), ("MAX_RESULTS", -1), ("DEFAULT_LANGUAGES", "en, tr"),
+    ("DEFAULT_EXTRACTION_PROFILE", "unknown"), ("MAX_HTTP_ATTEMPTS_PER_RUN", 0),
+    ("LIVE_TEST_ENABLED", 1), ("LIVE_TEST_MAX_REQUESTS", 11),
+])
+def test_wikidata_settings(config_loader, key, bad):
+    config = config_loader()
+    config.validate_wikidata()
+    setattr(config, "WIKIDATA_" + key, bad)
+    with pytest.raises(ConfigurationError):
+        config.validate_wikidata()
