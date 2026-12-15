@@ -2,7 +2,7 @@
 
 ## Güncel aşama numarası
 
-**3.10 — MusicBrainz** · İlk sürüm mevcut. **Kalan işler için kullanıcı onayı bekleniyor.**
+**3.10 — MusicBrainz** · Tamamlandı. Dört onaylı alt görev ve çevrimdışı doğrulamalar kapandı. 3.11 için kullanıcı onayı bekleniyor.
 
 [Yol haritası](roadmap.md) · [İlerleme](progress.md) · [Çalışma kuralları](../AGENTS.md)
 
@@ -16,13 +16,17 @@ MBID ile kayıt kimliği, toplu sorgulama, tekrar kontrolü, istek bütçesi, h�
 
 ## Alt görevler
 
-Kutular tamamlanma durumunu gösterir. Açık görevler henüz onaylanmadı.
+Kutular onaylanan alt görevlerin tamamlanma durumunu gösterir.
 
 - [x] Arama, MBID detayları, aday toplama ve sınırlı canlı doğrulama. Önceki çalışma kaydı [entegrasyon belgesinde](musicbrainz_integration.md).
-- [ ] Toplu MBID sorgulamasını ekle.
-- [ ] Toplu çalışma özetini oluştur.
-- [ ] Kaynağa özgü kalite kontrollerini genişlet.
-- [ ] Kapsamlı çevrimdışı testleri yaz ve çalıştır. Sonuçları ve açık sorunları belgele.
+- [x] Toplu MBID sorgulamasını ekle.
+- [x] Toplu çalışma özetini oluştur.
+- [x] Kaynağa özgü kalite kontrollerini genişlet.
+- [x] Kapsamlı çevrimdışı testleri yaz ve çalıştır. Sonuçları ve açık sorunları belgele.
+
+## Kapanış doğrulaması
+
+16 Aralık 2026 · MusicBrainz dosyasında 61 test geçti. Tam proje koşusunda ve DNS ile soket erişimi engellenen tekrarında 1.021 test geçti, 0 başarısız, 6 test atlandı. Derleme, bağımlılık ve Git kontrolleri geçti. Yeni doğrulamanın kapsamı çevrimdışı testlerdi. [Kanıt ve dosyalar](progress.md) · [Kalan teknik konular](known_issues.md)
 
 ## Kullanıcının gerçekleştireceği işlemler
 

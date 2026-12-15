@@ -27,10 +27,13 @@
   - [x] 3.7 — Open Library eser, baskı, yazar ve ISBN toplama. Kod tamamlandı. Tam canlı tekrar açık.
   - [x] 3.8 — Google Books Volume ve ISBN adayları. 3.7 ISBN yardımcılarını kullanır.
   - [x] 3.9 — Wikidata SELECT şablonları ve açık ilişkiler. HTTP altyapısını kullanır.
-  - [ ] 3.10 — MusicBrainz devam ediyor. Ortak HTTP altyapısına bağlı.
+  - [x] 3.10 — MusicBrainz. Ortak HTTP altyapısına bağlı. Tam çevrimdışı koşuda 1.021 test geçti, 6 test atlandı.
     - [x] Arama, MBID detayları, aday toplama ve sınırlı canlı doğrulama.
-    - [ ] Önceki raporda kalan işler — toplu MBID, çalışma özeti, kapsamlı kalite ve testler.
-  - [ ] 3.11 — Başlanmadı. 3.10 kapanışı ve kullanıcı onayı bekleniyor. Kaynağı özgün plandan doğrula. Spotify ve Box Office Mojo için sıra kesinleşmedi.
+    - [x] Toplu MBID sorgulaması.
+    - [x] Toplu çalışma özeti.
+    - [x] Kaynağa özgü kalite kontrolleri.
+    - [x] Kapsamlı çevrimdışı testler ve sonuç kaydı.
+  - [ ] 3.11 — Başlanmadı. 3.10 tamamlandı ve kullanıcı onayı bekleniyor. Kaynağı özgün plandan doğrula. Spotify ve Box Office Mojo için sıra kesinleşmedi.
   - [ ] 3.12 — Başlanmadı. Kaynak toplama sonrasında kullanıcıyla Pandas uygulamalarına başla.
 
 ## Öğrenme ve sonraki kapsam

@@ -3,18 +3,25 @@
 import re
 from collections import Counter
 from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from threading import RLock
 
 from requests import PreparedRequest, Response, Session
 
 from etl.clients.base_client import BaseClient
 from etl.config import Config
-from etl.utils.exceptions import APIError, APIResponseError, ConfigurationError, DataValidationError
+from etl.utils.exceptions import (
+    APIError,
+    APIResponseError,
+    ConfigurationError,
+    DataValidationError,
+)
 from etl.utils.rate_limiter import RateLimiter
 from etl.utils.retry import RetryPolicy
 
 ROOT = "https://musicbrainz.org/ws/2"
 ENTITIES = ("release-group", "release", "recording", "artist")
+_MAX_HTTP_ATTEMPTS = 500
 _LIMITER = RateLimiter(requests_per_second=1)
 
 
@@ -25,6 +32,25 @@ def mbid(value: object) -> str:
     ):
         raise DataValidationError("Invalid MusicBrainz ID.")
     return value
+
+
+def mbid_issue(value: object, field: str = "mbid") -> str | None:
+    """Distinguish missing and malformed MusicBrainz IDs."""
+    if value is None or (isinstance(value, str) and value == ""):
+        return f"missing_{field}"
+    try:
+        mbid(value)
+    except DataValidationError:
+        return f"invalid_{field}"
+    return None
+
+
+class MusicBrainzResponseError(APIResponseError):
+    """Describe invalid source data with a quality code and no response body."""
+
+    def __init__(self, message: str, quality_issue: str) -> None:
+        super().__init__(message, error_code="APIResponseError")
+        self.quality_issue = quality_issue
 
 
 def _phrase(text: str) -> str:
@@ -45,11 +71,12 @@ class MusicBrainzClient(BaseClient):
                 or not self._agent.isascii() or not self._agent.isprintable()
                 or not re.fullmatch(r"[\w.-]+/[\w.-]+ \((?:https?://\S+|[^ ]+@[^ ]+)\)", self._agent)
                 or type(cap) is not int or type(self.limit) is not int
-                or not 1 <= self.limit <= cap <= 500):
+                or not 1 <= self.limit <= cap <= _MAX_HTTP_ATTEMPTS):
             raise ConfigurationError("Check MusicBrainz endpoint, contact and request budget.")
         self.stats = Counter()
         self.stopped = False
         self._lock = RLock()
+        self._attempt_ceiling: int | None = None
         super().__init__(ROOT, source_name="MusicBrainz", session=session,
                          rate_limiter=_LIMITER, auth=self._public, retry_policy=retry_policy)
 
@@ -61,15 +88,55 @@ class MusicBrainzClient(BaseClient):
     def request(self, *args, **kwargs) -> Response:
         raise ConfigurationError("Use MusicBrainz search or lookup.")
 
-    def _send_once(self, send: Callable[[], Response], method: str, endpoint: str) -> Response:
-        if self.stats["attempts"] >= self.limit:
+    @property
+    def _attempt_limit(self) -> int:
+        if self._attempt_ceiling is None:
+            return self.limit
+        return min(self.limit, self._attempt_ceiling)
+
+    @property
+    def stop_reason(self) -> str | None:
+        """Report whether another lookup can start on this client."""
+        with self._lock:
+            if self.stopped:
+                return "stopped"
+            if self.stats["attempts"] >= self._attempt_limit:
+                return "budget"
+            return None
+
+    @contextmanager
+    def request_budget(
+        self, max_http_attempts: int | None = None
+    ) -> Iterator[None]:
+        """Reserve this client for one run and optionally lower its attempt cap."""
+        if max_http_attempts is not None and (
+            type(max_http_attempts) is not int
+            or not 1 <= max_http_attempts <= _MAX_HTTP_ATTEMPTS
+        ):
+            raise DataValidationError("Invalid MusicBrainz HTTP attempt limit.")
+        with self._lock:
+            previous = self._attempt_ceiling
+            if max_http_attempts is not None:
+                ceiling = self.stats["attempts"] + max_http_attempts
+                self._attempt_ceiling = (
+                    ceiling if previous is None else min(previous, ceiling)
+                )
+            try:
+                yield
+            finally:
+                self._attempt_ceiling = previous
+
+    def _send_once(
+        self, send: Callable[[], Response], method: str, endpoint: str
+    ) -> Response:
+        if self.stats["attempts"] >= self._attempt_limit:
             raise APIError(error_code="budget")
         self.stats["attempts"] += 1
         try:
             response = super()._send_once(send, method, endpoint)
         except APIError as exc:
             self.stats["errors"] += 1
-            if self.stats["attempts"] >= self.limit:
+            if self.stats["attempts"] >= self._attempt_limit:
                 exc.retryable = False
             raise
         self.stats["success"] += 1
@@ -80,8 +147,9 @@ class MusicBrainzClient(BaseClient):
             if self.base_url != ROOT or self.session.params:
                 raise ConfigurationError("Unsafe MusicBrainz session.")
             before = self.stats["attempts"]
-            if self.stopped or before >= self.limit:
-                raise APIError(error_code="stopped" if self.stopped else "budget")
+            reason = self.stop_reason
+            if reason is not None:
+                raise APIError(error_code=reason)
             try:
                 response = super().request("GET", endpoint, params={"fmt": "json", **params})
             except APIError as exc:
@@ -91,7 +159,9 @@ class MusicBrainzClient(BaseClient):
                 self.stats["retries"] += max(0, self.stats["attempts"] - before - 1)
             data = self.parse_json(response)
             if not isinstance(data, dict) or "error" in data:
-                raise APIResponseError("Invalid MusicBrainz response.")
+                raise MusicBrainzResponseError(
+                    "Invalid MusicBrainz response.", "unexpected_json_structure"
+                )
             return data
 
     def search(self, entity: str, text: str, *, artist: str | None = None,
@@ -106,9 +176,17 @@ class MusicBrainzClient(BaseClient):
             query += " AND artist:" + _phrase(artist)
         page = self._read(entity, query=query, limit=limit, offset=offset)
         rows = page.get(entity + "s")
-        if (not isinstance(rows, list) or len(rows) > limit or type(page.get("count")) is not int
-                or page["count"] < 0 or page.get("offset") != offset):
-            raise APIResponseError("Invalid MusicBrainz search page.")
+        if (
+            not isinstance(rows, list)
+            or len(rows) > limit
+            or type(page.get("count")) is not int
+            or page["count"] < 0
+            or type(page.get("offset")) is not int
+            or page["offset"] != offset
+        ):
+            raise MusicBrainzResponseError(
+                "Invalid MusicBrainz search page.", "unexpected_json_structure"
+            )
         return page
 
     def iter_results(self, entity: str, text: str, *, artist: str | None = None,
@@ -123,10 +201,14 @@ class MusicBrainzClient(BaseClient):
             rows = page[entity + "s"]
             previous = len(seen)
             for row in rows:
-                try:
-                    key = mbid(row.get("id") if isinstance(row, dict) else None)
-                except DataValidationError:
-                    raise APIResponseError("Invalid MusicBrainz candidate.") from None
+                if not isinstance(row, dict):
+                    raise MusicBrainzResponseError(
+                        "Invalid MusicBrainz candidate.", "unexpected_json_structure"
+                    )
+                key = row.get("id")
+                issue = mbid_issue(key)
+                if issue is not None:
+                    raise MusicBrainzResponseError("Invalid MusicBrainz candidate.", issue)
                 if key not in seen:
                     seen.add(key)
                     yield row
@@ -142,5 +224,6 @@ class MusicBrainzClient(BaseClient):
                     "recording": "artists+releases+isrcs+artist-rels"}
         data = self._read(entity + "/" + mbid(identifier), inc=includes[entity])
         if data.get("id") != identifier:
-            raise APIResponseError("MusicBrainz ID mismatch.")
+            issue = mbid_issue(data.get("id")) or "mbid_mismatch"
+            raise MusicBrainzResponseError("Invalid MusicBrainz response ID.", issue)
         return data

@@ -1,12 +1,14 @@
-# Güncel aşama 3.10 — MusicBrainz devam ediyor
+# Son tamamlanan aşama 3.10 — MusicBrainz
 
 16 Aralık 2026 · [Yol haritası](roadmap.md) · [Sorun listesi](known_issues.md)
 
-İlk sürüm çalışıyor. Sonraki iş kullanıcı istediğinde 3.10’daki eksikleri ele almak. 3.11 başlatılmadı. Bu oturumda yalnızca AGENTS.md ile roadmap, progress, architecture, decisions ve known_issues belgeleri oluşturuldu.
+MusicBrainz ilk sürümünün ardından onaylanan toplu MBID sorgulaması, çalışma özeti, veri kalitesi ve çevrimdışı testler tamamlandı. 3.11 için kaynak kapsamı doğrulaması ve kullanıcı onayı bekleniyor.
 
 ## Son doğrulama
 
-Proje kökünde `.\venv\Scripts\python.exe -B -m pytest tests -q -rs -p no:cacheprovider --tb=no` çalıştırıldı. 974 geçti, 0 başarısız, 6 atlandı. tests/integration altında TMDb, Open Library, Google Books, Wikidata, MusicBrainz ve yerel IMDb denemeleri kapalıydı. Canlı servisler yeniden denenmedi. İki ortam dosyasında aynı 91 değişken adı var. Git çalışma ağacında bu belgelemeden önce de değiştirilmiş ve izlenmeyen dosyalar vardı. Bunları koru.
+Proje kökünde MusicBrainz test dosyası 61 başarılı test verdi. Tam Pytest koşusunda ve DNS ile soket erişimi engellenen ayrı koşuda 1.021 test geçti, 0 başarısız, 6 atlandı. Atlananlar TMDb, Open Library, Google Books, Wikidata ve MusicBrainz canlı testleri ile gerçek yerel IMDb arşiv testiydi. Bu kapanışın doğrulaması çevrimdışıydı.
+
+`compileall etl tests`, `pip check` ve `git diff --check` geçti. İlk Git boşluk kontrolündeki satır sonu hatası giderildi. İki ortam dosyasının 91 değişken adı eşleşti. Git kapsamı, yok sayma kuralları ve eklenen satırlarda yerel gizli değer taraması doğrulandı.
 
 ## Geçmiş kayıtları nasıl okumalı?
 
@@ -45,8 +47,17 @@ google_books_client.py ve google_books_extractor.py geliştirildi. google_books_
 
 wikidata_client.py ve wikidata_extractor.py geliştirildi. wikidata_identifiers.py, wikidata_smoke.py ve testler eklendi. Config, ortamlar ve test yapılandırması güncellendi. Etiketler, güvenli SELECT, P144, ters sorgu ve ayrıntılı beyanlar destekleniyor. 960 geçti, 5 atlandı. Ağ engelli koşu geçti. Canlı 7/10 deneme başarılı. Q60834962 → P144 → Q190192 doğrulandı. Filmde İngilizce etiket eksikti. Eserde 1965 yıl hassasiyetinde ve üç ayrı P648 değeri vardı. Otomatik seçim yapılmadı.
 
-### 3.10 — [MusicBrainz](musicbrainz_integration.md) · sürüyor
+### 3.10 — [MusicBrainz](musicbrainz_integration.md) · tamamlandı
 
-musicbrainz_client.py ve musicbrainz_extractor.py geliştirildi. test_musicbrainz.py, test_musicbrainz_live.py ve teknik belge eklendi. Config, ortamlar ve entegrasyon marker dosyası güncellendi. MBID, sanatçı, kayıt, albüm grubu ve baskı araması ile detay, sayfalama ve kısmi sonuç desteği var. 14 yeni çevrimdışı test ile toplam 974. Önceki yoğunluk hatası son canlı koşuda tekrarlanmadı. İki GET ile beş Dune adayı ve bir 2021 baskısı doğrulandı. Bu gözlem kalıcı erişim garantisi sağlamaz.
+musicbrainz_client.py ve musicbrainz_extractor.py geliştirildi. test_musicbrainz.py, test_musicbrainz_live.py ve teknik belge eklendi. Config, ortamlar ve entegrasyon marker dosyası güncellendi. MBID, sanatçı, kayıt, albüm grubu ve baskı araması ile detay, sayfalama ve kısmi sonuç desteği var. İlk sürümün 14 çevrimdışı testiyle toplam 974 test geçiyordu. Önceki yoğunluk hatası son canlı koşuda tekrarlanmadı. İki GET ile beş Dune adayı ve bir 2021 baskısı doğrulandı. Bu gözlem kalıcı erişim garantisi sağlamaz.
 
-Kalan işler toplu MBID, çalışma özeti, daha kapsamlı kalite ve testlerdir. Sonrasında 3.11 kapsamı özgün plan ve kullanıcı onayıyla belirlenir.
+#### Kapanış çalışması
+
+Kullanıcı dört alt görevi onayladı. Başlangıç Git çalışma ağacı temizdi. DNS ve soket erişimi engellenen başlangıç koşusunda 974 test geçti, 0 başarısız, 6 atlandı.
+
+- [x] Toplu MBID sorgulaması. Kayıt ve girdi sınırları, MBID doğrulama, tekrar kontrolü, gerçek HTTP deneme bütçesi ve kısmi sonuç desteği eklendi.
+- [x] Toplu çalışma özeti. Benzersiz çalışma kimliği, UTC zamanları, süre, kayıt ve HTTP sayaçları, kalite dağılımı ve durdurulma nedeni eklendi.
+- [x] Kaynağa özgü kalite kontrolleri. MBID, sanatçı kredisi, baskı ve baskı grubu, kayıt, süre, tarih hassasiyeti, medya, parça ve JSON yapısı denetimleri eklendi. Kabul edilen ham değerler korunuyor.
+- [x] Kapsamlı çevrimdışı testler ve sonuç kaydı. 47 sentetik Pytest vakası eklendi. Mükerrer ve geçersiz girdiler, gerçek deneme ve retry sayaçları, hata ve kısmi başarı, tarih hassasiyeti ve bozuk yanıtlar doğrulandı.
+
+Kapanışta `etl/clients/musicbrainz_client.py`, `etl/extract/musicbrainz_extractor.py`, `tests/test_musicbrainz.py` ve 3.10 durumunu izleyen beş proje belgesi güncellendi. Açık işletim konuları [sorun listesinde](known_issues.md) kayıtlı. 3.11 kapsamı özgün plan ve kullanıcı onayıyla belirlenir.
