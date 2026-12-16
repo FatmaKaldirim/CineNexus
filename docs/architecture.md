@@ -50,4 +50,44 @@ flowchart TD
     B -.-> F["React arayüzü"]
 ```
 
-etl/transform altında cleaning, normalization, matching, merging, validation ve calculations dosyaları iskelettir. etl/load içindeki mongodb_connection.py ve mongodb_loader.py ile etl/pipeline.py henüz işlevsel akış sunmuyor. MongoDB Compass kullanıcıyla yapılacak inceleme aracıdır. backend ve frontend içinde çalışan uygulama doğrulanmadı. FastAPI veri sunumu, React keşif arayüzü, kullanıcı yönetimi hesap ve tercih işlemleri için planlanıyor. Analitik, öneriler ve yapay zekâ için veri izinleri, yöntemler ve değerlendirme ölçütleri ayrıca ele alınacak. [Veri sözlüğü](data_dictionary.md) ve [eşleştirme taslağı](data_mapping.md) uygulama öncesi referanslardır.
+etl/transform altında validation ve calculations dosyaları iskelettir. etl/load içindeki mongodb_connection.py ve mongodb_loader.py ile etl/pipeline.py henüz işlevsel akış sunmuyor. MongoDB Compass kullanıcıyla yapılacak inceleme aracıdır. backend ve frontend içinde çalışan uygulama doğrulanmadı. FastAPI veri sunumu, React keşif arayüzü, kullanıcı yönetimi hesap ve tercih işlemleri için planlanıyor. Analitik, öneriler ve yapay zekâ için veri izinleri, yöntemler ve değerlendirme ölçütleri ayrıca ele alınacak. [Veri sözlüğü](data_dictionary.md) ve [eşleştirme taslağı](data_mapping.md) uygulama öncesi referanslardır.
+
+## 4.1 — Salt okunur inceleme
+
+[Profil modülü](data_profiling.md) yerel dosyaları veya açıkça etkinleştirilen sınırlı istemci yanıtlarını Pandas örneklerine dönüştürür. etl/transform/profiling.py ölçüm, profile_runner.py komut satırı ve kaynak seçimi sağlar. İsteğe bağlı JSON özetleri data/processed/profiles altında tutulur. Temizleme, kaynaklar arası birleştirme ve yükleme iskeletleri çalıştırılmaz.
+
+## 4.2 — 16 Aralık 2026
+
+cleaning_runner.py yerel parçaları veya açıkça seçilen canlı örnekleri cleaning.clean fonksiyonuna iletir. Çalışma kopyası, kabul ve inceleme tabloları bellekte kalır. İsteğe bağlı JSON yalnız toplu sonuçları içerir. [Ayrıntılar](missing_data_management.md)
+
+## 4.3 — Tekrarlanan kayıtların temizlenmesi
+
+plan parça konumlarını izler. deduplicate kabul ve inceleme tablolarını ayırır. [Rapor](deduplication.md)
+
+## 4.4 — Tarih ve sayısal veri formatlarının standartlaştırılması
+
+normalize özgün tabloyu, dönüştürülmüş görünümü, inceleme konumlarını ve sayaçları ayrı döndürür. Komut satırında yalnız toplu rapor saklanır. [Rapor](data_normalization.md)
+
+## 4.5 — TMDb ve IMDb kayıtlarının ortak ID üzerinden eşleştirilmesi
+
+Kaynaklar arası film eşleştirmesi bellekte yapılır. IMDbExtractor toplu tarama yapar. Yalnız sayaçlar yazılır. [Rapor](movie_matching.md)
+
+## 4.6 — Film, oyuncu ve yönetmen ilişkilerinin oluşturulması
+
+Bir film ve kişi arasındaki her kaynak görevi ayrı bağlantıdır. Ortak kişi profili ve filmografi sorguları bellekte tutulur. [Rapor](movie_person_relationships.md)
+
+## 4.7 — Kitap uyarlamalarının eşleştirilmesi
+
+Film ve eser çoktan çoğa bağlıdır. Baskı ve yazar kimlikleri ayrıdır. [Rapor](book_adaptation_matching.md)
+
+## 4.8 — Film müziklerinin eşleştirilmesi
+
+Film–albüm, baskı–kayıt ve filmde kullanım ayrı bağlantılardır. Canlı sorgular sınırlı ve isteğe bağlıdır. [Rapor](soundtrack_matching.md)
+
+## 4.9 · 17 Aralık 2026
+
+etl/transform/provider_matching.py birleşik filmlerden platform profilleri, zamanlı ülke gözlemleri ve teklif ilişkileri üretir. provider_matching_runner.py ağ erişimini açık seçime bağlar. [Doğrulama](provider_matching.md)
+
+## 4.10 · 17 Aralık 2026
+
+validation.validate birleşik katalog ve dört isteğe bağlı ilişki grafiğini bellekte değerlendirir. validation_runner yerel film örnekleriyle çalışır ve yalnız toplu sonuçları yazar. [Kontroller](validation.md)

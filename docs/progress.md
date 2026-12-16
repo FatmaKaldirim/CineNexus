@@ -1,4 +1,74 @@
-# Son tamamlanan aşama 3.11 — Spotify API Entegrasyonu ve Film Müziklerinin İlişkilendirilmesi
+# Son tamamlanan aşama 4.10 — Veri Doğruluğunun Kontrol Edilmesi
+
+17 Aralık 2026 · 25/25 · [Görevler](current_task.md)
+
+[Doğrulama raporu](validation.md) · etl/transform/validation.py, validation_runner.py ve tests/test_validation.py ile görev kaydı, yol haritası, mimari, kararlar, veri eşlemesi ve açık sorunlar güncellendi.
+
+43 odaklı test geçti. Tam pakette ve ağ engelli tekrarda ayrı ayrı 1.376 geçti, 0 başarısız, 7 atlandı. Altı canlı API testi ve bir yerel IMDb entegrasyon testi varsayılan koşuda kapalıydı. compileall, pip check ve git diff --check geçti. Ortam dosyalarındaki 94 değişken adı eşleşti.
+
+Yerel IMDb arşivlerinden 10 film iki kez kontrol edildi. 10 temiz, 0 ret, 0 uyarı. Son kontrol 16 Aralık 2026 22.35 UTC, Türkiye saatiyle 17 Aralık 01.35. İlk toplu kayıt data/processed/validation/summary_693009eb52ed46978187189f822fa3f4.json dosyasında, son koşu yazmasız aynı sonucu verdi. Gerçek örnekte kişi, kitap, müzik ve platform grafikleri bulunmadığından durum partial ve ready=false. Bu dört grup sentetik girdilerle mevcut dönüşüm modülleri üzerinden sınandı. Canlı API çağrısı yapılmadı.
+
+Aşama 5 başlamadı. MongoDB yazımı, commit ve push yapılmadı. Sonraki aşama kullanıcı onayı bekliyor.
+
+# Önceki aşama 4.9 — Dijital Yayın Platformu Bilgilerinin Eşleştirilmesi
+
+17 Aralık 2026 · 25/25 · [Görevler](current_task.md)
+
+[Teknik rapor](provider_matching.md) · etl/transform/provider_matching.py ve provider_matching_runner.py ile tests/test_provider_matching.py eklendi. Görev, yol haritası, mimari, veri eşlemesi, kararlar ve açık sorunlar güncellendi.
+
+44 odaklı test geçti. Tam ve ağ engelli koşuların her birinde 1.333 geçti, 7 atlandı, başarısız yok. Derleme, bağımlılık ve Git kontrolleri geçti. TMDb / JustWatch üzerinden 22 + 12 HTTP denemesiyle 10 film doğrulandı. 5.699 ilişki, TR için 45 seçenek. GG bölge çelişkileri ve yayın izinleri açık. Sıradaki veri doğruluğu kontrolü başlamadı ve kullanıcı onayı bekliyor.
+
+# Önceki aşama 4.8 — Film müziklerinin eşleştirilmesi
+
+16 Aralık 2026 · [Rapor](soundtrack_matching.md)
+
+soundtrack_matching.py, soundtrack_matching_runner.py, test_soundtrack_matching.py ve kılavuz eklendi. Wikidata özellik izin listesi ile ortak istek raporlaması güncellendi. 5 filmde 6 TMDb besteci ilişkisi, ayrı kontrolde 3 P406 albümü, 4 Spotify katalog çifti doğrulandı. 32 yeni testle 1.289 geçti, 7 atlandı. 4.9 başlamadı.
+
+# Önceki aşama 4.7 — Kitap uyarlamalarının eşleştirilmesi
+
+16 Aralık 2026 · [Rapor](book_adaptation_matching.md)
+
+book_matching.py, book_matching_runner.py, test_book_matching.py ve teknik kılavuz eklendi. 8/8 örnek film için kaynak eser doğrulandı. 18 yeni testle 1.257 geçti, 7 atlandı. 4.8 onaylı.
+
+# Önceki aşama 4.6 — Film, oyuncu ve yönetmen ilişkilerinin oluşturulması
+
+16 Aralık 2026 · [Rapor](movie_person_relationships.md)
+
+relationships.py, relationships_runner.py, test_relationships.py ve Mermaid içeren kılavuz eklendi. matching_runner.py toplama zamanını taşıyor. 4 film, 1.735 kişi, 1.937 ilişki doğrulandı. İki tam koşuda 1.239 geçti, 7 atlandı. 4.7 başlamadı.
+
+# Önceki aşama 4.5 — TMDb ve IMDb kayıtlarının ortak ID üzerinden eşleştirilmesi
+
+16 Aralık 2026 · [Rapor](movie_matching.md)
+
+matching.py ve merging.py geliştirildi. matching_runner.py, test_matching.py ve test_merging.py eklendi. Dört hedef film ve Dune 1984 doğrulandı. İki tam koşuda 1.209 geçti, 7 atlandı. 4.6 onaylı.
+
+# Önceki aşama 4.4 — Tarih ve sayısal veri formatlarının standartlaştırılması
+
+16 Aralık 2026 · [Rapor](data_normalization.md)
+
+normalization.py geliştirildi. normalization_runner.py ve test_normalization.py eklendi. Veri eşleştirme belgesine ara tipler işlendi. 3.918 satır korundu. İki hedefli kontrolde düzeltilen alanlar doğrulandı. 54 yeni test dahil normal ve ağ engelli koşularda 1.184 geçti, 7 atlandı. 4.5 başlamadı.
+
+# Önceki aşama 4.3 — Tekrarlanan kayıtların temizlenmesi
+
+16 Aralık 2026 · [Rapor](deduplication.md)
+
+deduplication.py, deduplication_runner.py ve test_deduplication.py eklendi. cleaning_runner.py ortak örnekleme için genişletildi. 3.918 satır korundu. Normal ve ağ engelli testlerde 1.130 geçti, 7 atlandı. 4.4 onaylı.
+
+# Önceki aşama 4.2 — Eksik verilerin yönetimi
+
+16 Aralık 2026 · [Sonuç raporu](missing_data_management.md)
+
+cleaning.py geliştirildi. cleaning_runner.py, tests/test_cleaning.py ve teknik kılavuz eklendi. Görev, yol haritası, mimari, kararlar ve sorun kayıtları güncellendi. Yedi kaynakta 3.981 örnek satır korundu, 2.764 eksik alan değişmedi. İncelemeye ayrılan satır yok. MusicBrainz kayıt detayı açık kaldı. 34 yeni testle normal ve ağ engelli koşularda ayrı ayrı 1.107 geçti, 7 atlandı. compileall ve pip check başarılı. 4.3 için kullanıcı onayı bekleniyor.
+
+# Önceki aşama 4.1 — Pandas ile Verilerin İncelenmesi
+
+16 Aralık 2026 · [Ölçümler](data_profiling.md) · [Açık sorunlar](known_issues.md)
+
+Kullanıcı uygulamalı eğitimi erteledi ve bu aşamanın burada yürütülmesini onayladı. etl/transform/profiling.py, profile_runner.py, tests/test_profiling.py ve docs/data_profiling.md oluşturuldu. AGENTS.md ve altı hafıza belgesi güncellendi. Önceki entegrasyonlar korunuyor.
+
+Yedi kaynak incelendi. İki IMDb arşivinin ilk 1.000’er kaydı ve beş API kaynağından gerçek örnekler ölçüldü. MusicBrainz iki kez sunucu hatası verdi, gerçek sonuç açık. İki yerel özet dosyası Git dışındadır. 19 yeni test, toplam 1.073 başarılı, 7 atlandı. Ağ engelli koşu aynı. compileall ve pip check geçti. 4.2 başlatılmadı. Kullanıcı onayı bekleniyor.
+
+## Önceki aşama 3.11 — Spotify API Entegrasyonu ve Film Müziklerinin İlişkilendirilmesi
 
 16 Aralık 2026 · [Teknik belge](spotify_integration.md) · [Yol haritası](roadmap.md)
 
@@ -6,7 +76,7 @@
 
 etl/clients/spotify_client.py ve etl/extract/spotify_extractor.py eklendi. tests/test_spotify_client.py, tests/test_spotify_extractor.py, tests/integration/test_spotify_live.py ve docs/spotify_integration.md oluşturuldu. Config, ortamlar, entegrasyon marker kaydı ve altı hafıza belgesi güncellendi. Token yenileme, arama, detaylar, bağlantılar ve ISRC aday kanıtı destekleniyor.
 
-3.12 başlamadı. Kullanıcı onayı ve öğretici mod bekleniyor. Özgün ana planda Transform 4. aşamadır. Kullanıcının belirttiği 3.12 öğrenme sınırı korunur.
+Özgün planda Pandas incelemesi 4.1 olarak doğrulandı.
 
 ## 3.10 doğrulaması
 

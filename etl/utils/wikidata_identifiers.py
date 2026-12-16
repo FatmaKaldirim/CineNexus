@@ -7,6 +7,7 @@ from etl.utils.exceptions import DataValidationError
 BASIC = ("P31", "P345", "P4947", "P648", "P675")
 STANDARD = BASIC + ("P144", "P57", "P161", "P86", "P58", "P50", "P577", "P136")
 FULL = STANDARD + ("P2130", "P2142", "P166", "P1411", "P212", "P957")
+MUSIC = ("P406", "P436", "P658", "P434", "P4404", "P1902", "P2205", "P2207")
 ENTITY = "http://www.wikidata.org/entity/"
 
 
@@ -28,7 +29,7 @@ def from_uri(value: object) -> str:
 
 def properties(values: tuple[str, ...]) -> tuple[str, ...]:
     if (not isinstance(values, (list, tuple)) or not 1 <= len(values) <= len(FULL)
-            or any(v not in FULL for v in values)):
+            or any(v not in FULL + MUSIC for v in values)):
         raise DataValidationError("Invalid Wikidata property selection.")
     return tuple(dict.fromkeys(values))
 

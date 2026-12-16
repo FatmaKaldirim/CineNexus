@@ -17,18 +17,14 @@ CineNexus, film, kişi, kitap ve müzik verilerini izlenebilir biçimde toplayar
 
 Yalnızca docs/current_task.md içinde belirtilen ve kullanıcı tarafından açıkça onaylanan görevleri gerçekleştir. Dosyada yer almak, yol haritasında sırada olmak veya bir kutunun işaretlenmesi tek başına onay sayılmaz. Kısmi onay yalnızca belirtilen işleri kapsar. Görev kaydı ya da onay eksikse veya kapsamlar çelişiyorsa uygulamaya başlamadan önce kullanıcıdan açıklama iste.
 
-3.12 sonrasındaki aşamalarda kullanıcı açıkça onaylamadan yeni görev talimatı oluşturma veya mevcut talimatları değiştirme. Bu kural tüm proje belgelerinde geçerlidir. Görev talimatını düzenleme onayı, görevi uygulama izni vermez. Tamamlanma kaydı tutarken talimatları değiştirme.
+Görev kayıtlarında kullanıcı açıkça onaylamadan yeni görev talimatı oluşturma veya mevcut talimatları değiştirme. Bu kural tüm proje belgelerinde geçerlidir. Görev talimatını düzenleme onayı, görevi uygulama izni vermez. Tamamlanma kaydı tutarken talimatları değiştirme.
 
 1. Her oturumda yalnızca kullanıcının açıkça onayladığı aşamada çalış. Yol haritasındaki aşama numaralarını, alt görevleri ve sırayı koru. Aşamaları birleştirme, atlama veya yeniden sıralama.
 2. Aşamaya başlamadan önce alt görevleri yol haritasındaki sırayla kullanıcıya kontrol listesi olarak sun. Tamamlananları `[x]`, kalanları `[ ]` ile göster.
 3. Alt görevleri sırayla gerçekleştir. Her görev tamamlandığında kutusunu işaretle ve ilerleme kaydını güncelle.
 4. Aşamanın tüm alt görevleri bitmeden ve gerekli testleri başarıyla tamamlanmadan aşama kutusunu işaretleme. Eksik, atlanan veya başarısız testleri raporla.
 5. Aşama sonunda Türkçe sonuç raporunu sun ve dur. Sonraki aşamaya geçmek için kullanıcının açık onayını bekle.
-6. 3.12 dahil tüm sonraki aşamalarda uygulamalı öğretici mod zorunludur. Listeyi sunduktan sonra yalnızca sıradaki alt görevi açıkla. Kullanıcının uygulayıp tamamlamasını bekle. Sonucu birlikte kontrol ettikten sonra görevi işaretle ve sıradaki alt göreve geç.
-
-## Öğrenme anlaşması
-
-3.11 dahil veri kaynağı entegrasyonlarını kullanıcı talebiyle Codex uygulayabilir. 3.12 itibarıyla Pandas ile temizleme, normalizasyon, eşleştirme ve birleştirmeyi kullanıcı uygulayarak öğrenecek. NumPy, MongoDB, PyMongo ve MongoDB Compass çalışmalarında da kullanıcı aktif katılır. Küçük adımlar halinde amacı ve kodu açıkla, kullanıcıya deneme fırsatı ver, sonucunu birlikte incele. Açıkça istemedikçe tüm kodu yazıp işi onun yerine bitirme.
+6. Uygulamalı eğitim kullanıcı kararıyla ertelendi. Kullanıcı açıkça uygulama istediğinde Codex kodu, testleri ve Türkçe belgeleri tamamlar. Yalnızca hafıza hazırlığı istendiğinde görev kaydını hazırla ve VS Code için başlangıç komutu ver. Her aşama için ayrı kullanıcı onayı gerekir.
 
 ## Proje düzeni
 

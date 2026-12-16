@@ -1839,3 +1839,22 @@ güncellenecektir.
 - data_sources.md
 - data_dictionary.md
 - data_mapping.md
+## 4.4 ara çıktı tipleri
+
+[Normalizasyon](data_normalization.md) sırasında runtime alanı dakika birimini açıkça belirten runtime_minutes sütununa yansıtılır. Özgün runtime korunur. Bütçe ve gelir için veri sözlüğünde hedeflenen Long depolama kararı öncesinde hassasiyet kaybını önlemek üzere Decimal kullanılır. Yalnız yıl ve yıl-ay değerleri metin ve hassasiyet alanıyla taşınır. Bu ara gösterimler depolama şemasını değiştirmez.
+
+## 4.5 ve 4.6 mantıksal referansları
+
+Film için film:tmdb:<id>, kişi için person:tmdb:<id> kullanılır. Bunlar uygulama içindeki kaynak referanslarıdır. Veri sözlüğünde gelecekteki depolama için öngörülen ObjectId değerleri bu aşamalarda üretilmez. Kaynak credit_type alanı cast veya crew değerini korur. role alanı cast, director veya crew olarak türetilir. [Film birleştirme](movie_matching.md) ve [kişi bağlantıları](movie_person_relationships.md) belgelerinde seçim ve doğrulama kuralları yer alır.
+
+## 4.7 ve 4.8 ilişki kanıtları
+
+[Kitap uyarlamaları](book_adaptation_matching.md) P144 kaynak ilişkisini edebi sınıfla doğrular. ISBN baskı katmanında kullanılır. [Film müzikleri](soundtrack_matching.md) P406 albüm ilişkisini, P86 besteciyi ve P436 albüm grubunu taşır. Filmde kullanım kanıtı ayrı saklanır. Tüm kimlikler kaynak kapsamındadır.
+
+## 4.9 · 17 Aralık 2026
+
+Film TMDb kimliği, provider_id, region ve access_type ilişkiyi belirler. observed_at gözlem zamanıdır. watch_url TMDb ülke sayfasına yönlendirir. [Doğrulama](provider_matching.md)
+
+## 4.10 · 17 Aralık 2026
+
+4.5 movies kayıtları ile 4.6–4.9 grafiklerini validate girdilerine aktar. Hata konumları bölüm ve sıfır tabanlı satır sırasıdır. Kaynak satırları değiştirilmez. [Kontroller](validation.md)

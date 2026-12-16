@@ -14,7 +14,7 @@ Durumlar mevcut kod, entegrasyon belgeleri ve kullanıcı talimatlarına dayanı
 | İlişkiler | Sabit SELECT, doğrulanmış QID ve özellikler | Sorgu kapsamını sınırlama | Serbest SPARQL | Öngörülebilir sorgular | Kapsam ve satır sınırı var | [Uygulandı](wikidata_integration.md) |
 | Saklama | Google Books canlı yanıtlarını bellekte işleme | Kalıcı kullanım izni belirsiz | Kalıcı önbellek | Arşivleme riski azalır | Yeni çağrılar gerekebilir | [Geçerli](google_books_integration.md) |
 | Testler | Sentetik varsayılan koşu, gerçek erişim için marker ve bayrak | Tekrarlanabilirlik ve kota | Her koşuda canlı erişim | Ağsız regresyon | Servis değişimleri ayrı doğrulanmalı | Uygulandı |
-| Öğrenme | 3.12 ile kullanıcı uygulamalı dönüşüm yapacak | Pandas ve veri işleme becerileri | Baştan sona otomatik geliştirme | Kullanıcı aktif katılır | Her adımda uygulama zamanı gerekir | [Kullanıcı talimatı](../AGENTS.md) |
+| Öğrenme | Uygulamalı eğitim ertelendi | Zaman planı | Kullanıcı uygulaması | Codex onaylanan aşamayı yürütür | Eğitim için belgeler korunur | Kullanıcı kararı |
 
 Yeni mimari seçimleri kullanıcı onayı olmadan kesinleştirme. Şema, eşleşme algoritması, model ve kimlik doğrulama yöntemi açık konulardır.
 
@@ -22,3 +22,39 @@ Yeni mimari seçimleri kullanıcı onayı olmadan kesinleştirme. Şema, eşleş
 ## 3.11 — Spotify erişimi
 
 Uygulandı. Kullanıcı verisi gerekmediği için kullanıcı OAuth akışı yerine Client Credentials seçildi. Token bellekte, iki host ayrı ve bütçe ortak. Kişisel kitaplığa erişilemez. Kalıcı katalog kopyası yerine yerel aday kontrolü kullanılır. Bu tercih saklama riskini azaltır ve tekrar sorgu gerektirebilir. [Ayrıntılar](spotify_integration.md)
+
+## 4.2 — 16 Aralık 2026
+
+Eksiklik nedeni ve Pandas null sayısı ayrı izlenir. Zorunlu alan sorunu inceleme gerektirir. Bilinmeyen değerler doldurulmaz, sıfırlar korunur ve ham kayıtlar değiştirilmez. [Ayrıntılar](missing_data_management.md)
+
+## 4.3 — Tekrarlanan kayıtların temizlenmesi
+
+Aynı anahtar ve içerikte ilk kayıt tutulur, çelişkide bütün grup korunur. [Rapor](deduplication.md)
+
+## 4.4 — Tarih ve sayısal veri formatlarının standartlaştırılması
+
+Kısmi takvim tarihleri metin ve hassasiyetle korunur. Saat dilimi olmayan işlem zamanları incelemeye gider. Para Decimal olarak tutulur. [Rapor](data_normalization.md)
+
+## 4.5 — TMDb ve IMDb kayıtlarının ortak ID üzerinden eşleştirilmesi
+
+TMDb merkezli kaynak anahtarları kararlı referans sağlar. Tekil ve doğrulanmış IMDb bağlantıları birleştirilir. [Rapor](movie_matching.md)
+
+## 4.6 — Film, oyuncu ve yönetmen ilişkilerinin oluşturulması
+
+Credit ID önceliklidir. Yoksa film, kişi, görev ve karakter bileşimi kullanılır. Yönetmen için Directing ve Director birlikte aranır. [Rapor](movie_person_relationships.md)
+
+## 4.7 — Kitap uyarlamalarının eşleştirilmesi
+
+P144 ancak edebi kaynak kanıtıyla uyarlama sayılır. ISBN baskı kanıtıdır. [Rapor](book_adaptation_matching.md)
+
+## 4.8 — Film müziklerinin eşleştirilmesi
+
+Besteci, icracı ve filmde kullanım kanıtları ayrıdır. Spotify API çıktıları bellekte tutulur. Kalıcı raporlara toplu sayaçlar yazılır. [Rapor](soundtrack_matching.md)
+
+## 4.9 · 17 Aralık 2026
+
+Türkiye varsayılan bölgedir. TMDb / JustWatch teklifleri gözlem anıyla sınırlıdır. Kalıcı çıktı yalnız toplu ölçümleri içerir. Fiyat ve dil çıkarımı yapılmaz. [Doğrulama](provider_matching.md)
+
+## 4.10 · 17 Aralık 2026
+
+Kritik hata ve kayıt hatası aktarımı engeller. Eksik kapsam partial, tam kapsamdaki uyarı review üretir. Yalnız ready uygun kabul edilir. Aykırı değerler silinmez. [Kontroller](validation.md)

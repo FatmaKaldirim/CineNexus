@@ -1,43 +1,42 @@
-# Güncel görev
+# 4.10 — Veri Doğruluğunun Kontrol Edilmesi
 
-## Güncel aşama numarası
-3.11 — Spotify API Entegrasyonu ve Film Müziklerinin İlişkilendirilmesi. Tamamlandı. Kullanıcı bu kapsamı ve sınırlı canlı kontrolü onayladı. [3.10 kapanışı](progress.md) korunuyor.
+17 Aralık 2026 · Kullanıcı 25 görevi, uygulamayı ve hafıza güncellemesini onayladı. [4.9 kaydı](provider_matching.md)
 
-## Görevin amacı
-Film müziği adayları ve Spotify bağlantıları toplamak.
-
-## Öğrenilecek teknik kavramlar
-OAuth Client Credentials, geçici token, ISRC, katalog kimliği ve hız sınırı.
+## Amaç ve öğrenilecek kavramlar
+Birleşik katalogda kimlik, alan, kaynak ve referans bütünlüğünü sınamak. Pandas, NumPy, IQR, hata sınıfları ve aktarım öncesi uygunluk.
 
 ## Alt görevler
-- [x] Proje hafızasını ve kapsamı güncelle.
-- [x] Resmî erişim koşullarını ve Client Credentials akışını doğrula.
-- [x] SpotifyClient arama ve detay metotlarını geliştir.
-- [x] SpotifyExtractor kaynak alanlarını ve eksik verileri yönet.
-- [x] Film müziği adaylarını ve ISRC kanıtını ayır.
-- [x] Spotify bağlantılarını tür ve kimlikle denetle.
-- [x] Config ve ortam ayarlarını doğrula.
-- [x] Çevrimdışı testleri ve regresyon kontrollerini çalıştır.
-- [x] Dört film için sınırlı canlı doğrulama yap ve sonucu kaydet.
-- [x] Türkçe teknik belgeyi oluştur.
-- [x] Sonuçları proje hafızasına işle.
+- [x] 1. Mevcut veri yapılarının incelenmesi
+- [x] 2. Merkezi veri doğrulama modülünün geliştirilmesi
+- [x] 3. Zorunlu alanların kontrol edilmesi
+- [x] 4. Veri tiplerinin doğrulanması
+- [x] 5. Sayısal değer aralıklarının kontrol edilmesi
+- [x] 6. Tarih formatlarının ve mantıksal tutarlılığın kontrolü
+- [x] 7. Benzersiz kimliklerin doğrulanması
+- [x] 8. Tekrarlanan kayıtların kontrol edilmesi
+- [x] 9. TMDb ve IMDb eşleşmelerinin doğrulanması
+- [x] 10. Film, oyuncu ve yönetmen ilişkilerinin doğrulanması
+- [x] 11. Kitap uyarlamalarının doğrulanması
+- [x] 12. Film müziklerinin doğrulanması
+- [x] 13. Dijital yayın platformlarının doğrulanması
+- [x] 14. İlişkisel bütünlük ve sahipsiz kayıt kontrolleri
+- [x] 15. Pandas ve NumPy ile aykırı değer analizi
+- [x] 16. Veri kalitesi metriklerinin hesaplanması
+- [x] 17. Hataların önem seviyelerine göre sınıflandırılması
+- [x] 18. Hatalı kayıtların ayrı değerlendirilmesi
+- [x] 19. MongoDB'ye aktarım öncesi uygunluk kontrolü
+- [x] 20. Otomatik veri kalitesi raporunun oluşturulması
+- [x] 21. Çalıştırılabilir doğrulama modülünün hazırlanması
+- [x] 22. Otomatik testlerin yazılması ve çalıştırılması
+- [x] 23. Gerçek verilerle doğrulama
+- [x] 24. Teknik dokümantasyon ve kalıcı hafızanın güncellenmesi
+- [x] 25. Aşama sonu sonuç raporunun hazırlanması
 
-## Kullanıcının gerçekleştireceği işlemler
-Sonucu değerlendir ve bir sonraki aşamayı ayrıca onayla.
+## Sorumluluklar ve dosyalar
+Codex etl/transform/validation.py, validation_runner.py, tests/test_validation.py ve ilgili Türkçe proje belgelerini günceller. Kullanıcı raporu değerlendirir.
 
-## Codex'in gerçekleştireceği işlemler
-Listelenen görevleri sırayla gerçekleştir ve raporla. Transform, yükleme ve arayüz kapsam dışı.
+## Testler ve tamamlanma
+Geçerli ve bozuk sentetik kayıtlar, yerel gerçek IMDb örneği, tam paket, ağ engelli tekrar, derleme, bağımlılık ve Git kontrolleri. Bulgular, kapsam ve atlanan testler raporlanır. Veriyi değiştirmeden yalnız toplu özet yazılır.
 
-## Değiştirilebilecek dosyalar
-Spotify istemcisi, extractor, testleri ve marker kaydı, Config, yerel ortam ve şablonu, Spotify belgesi ve altı proje hafızası belgesi.
-
-## Test senaryoları
-Token ömrü, hatalar, güvenlik, arama, eksikler, yanlış adaylar, bağlantılar ve dört film.
-
-## Tamamlanma kriterleri
-Çevrimdışı testler geçmeli. Erişim durumunu, canlı kanıtları ve kısıtları belgele.
-
-## Kullanıcı onayı gerektiren işlemler
-Kapsam dışı işler ve sonraki aşama. 3.12’den itibaren öğretici modda her adımda kullanıcıyı bekle. 3.12 sonrasında onaysız talimat oluşturma veya değiştirme.
-
-16 Aralık 2026 · 1.054 test geçti, 7 atlandı. Canlı kontrol 13 başarılı istek. 3.12 başlatılmadı.
+## Ayrı kullanıcı onayı
+Aşama 5, MongoDB yazımı, commit ve push kapsam dışıdır.
