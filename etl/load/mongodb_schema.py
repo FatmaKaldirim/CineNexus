@@ -86,11 +86,11 @@ def _films() -> dict[str, Schema]:
         poster_path=_text(), backdrop_path=_text(), ratings=ratings, financials=financials,
     ) | _identity("tmdb_id", "imdb_id")
     people = _record(
-        "name tmdb_id", name=_text(), tmdb_id=POSITIVE, imdb_id=_text(r"^nm[0-9]{7,}$"),
+        "name", name=_text(), tmdb_id=POSITIVE, imdb_id=_text(r"^nm[0-9]{7,}$"),
         wikidata_id=QID, original_name=_text(), biography=_text(limit=20000),
         birthday=DATE, deathday=DATE, place_of_birth=_text(), profile_path=_text(),
         known_for_department=_text(),
-    )
+    ) | _identity("tmdb_id", "imdb_id")
     director = {"properties": {"job": {"enum": ["Director"]},
                                "department": {"enum": ["Directing"]}}}
     credits = _record(

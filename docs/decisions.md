@@ -1,6 +1,6 @@
 # Teknik karar kaydı
 
-16 Aralık 2026 · [Mimari](architecture.md) · [Açık konular](known_issues.md)
+17 Aralık 2026 · [Mimari](architecture.md) · [Açık konular](known_issues.md)
 
 Durumlar mevcut kod, entegrasyon belgeleri ve kullanıcı talimatlarına dayanır. Alternatifler karşılaştırma amaçlıdır. Geçmişte her seçeneğin denendiği veya resmen reddedildiği varsayılmaz.
 
@@ -70,3 +70,21 @@ Dahili referanslar ObjectId, kaynak kimlikleri kendi tipleriyle tutulur. En az b
 ## 5.4–5.8 · 17 Aralık 2026
 
 Yerel hedefle sınırlı, varsayılan olarak yazmayan komut satırı akışı seçildi. Kimlik eşleştirmesi ve TR erişim gözlemleri geçici olarak işlenir. Kalıcı içerik yalnız Wikidata alanlarından üretilir. Kitap uyarlaması ve albüm kanıtı olmayan film bu profile uygun değildir. Tek sunucuda tüm işlem için işlem bütünlüğü varsayılmaz. Benzersiz anahtarlar, sürüm denetimi ve tekrar çalıştırma kullanılır. [Gerekçe ve sınırlar](mongodb_load.md)
+
+## 6 · 17 Aralık 2026
+
+Yerel [FastAPI kataloğu](backend.md) yalnızca okuma işlemleri sunar. Aşama 5'in bağlantı ve hedef kontrolleri korunur. Uygulama başına tek MongoClient kullanılır. Kaynaklara yeni HTTP isteği gönderilmez. Dışarıya sunulacak alanlar yanıt modelinde açıkça seçilir. MongoDB kimlikleri JSON içinde metin olarak taşınır. İzleme ve yükleme alanları dışarıya verilmez.
+
+[Liste parametreleri](https://fastapi.tiangolo.com/tutorial/query-param-models/) veri erişiminden önce doğrulanır. Sorgu değeri MongoDB operatörü olarak yorumlanmaz. Aramada Türkçe harfler ile ASCII yazımları eşleştirilir. Sayfa ve toplam aynı toplulaştırmada hesaplanır. Sıralamada son anahtar belge kimliğidir. Rol listeleri kişiler üzerinden tekilleştirilir. Detaylarda ayrı karakterler korunur. Eksik puanlar ortalama dışında kalır.
+
+## 7 · 17 Aralık 2026
+
+[React Router](https://reactrouter.com/start/declarative/installation) ile tarayıcı geçmişine yazılan sayfalar ve [Tailwind CSS'in Vite eklentisi](https://tailwindcss.com/docs/installation/using-vite) kullanıldı. [Vite yönlendirmesi](https://vite.dev/config/server-options.html#server-proxy) API isteklerini yerelde tutar. FastAPI'nin erişim ayarları değişmedi. Kullanıcı girişleri sorgu parametreleri olarak kodlanır. Tarayıcıya ortam sırrı verilmez.
+
+Arayüz koyu zeminde turuncu vurgu ve yerel Manrope yazı tipi kullanır. Tanıtım geçişi kullanıcı denetimindedir. [Özgün görseller ve tanıtım yazıları](frontend_visuals.md) ilgili TMDb numarası için yalnızca arayüzde kullanılır. API kaydı yoksa film kartı üretilmez. Kitap ve müzik simgeleri ile plak çizimi CSS ve Lucide bileşenlerinden oluşur.
+
+## 8 · 17 Aralık 2026
+
+[Üyelik kuralları](membership.md) veri sözlüğündeki hesap alanlarına dayanır. Kullanıcı adı ve e-posta normalleştirilir. Benzersizlik MongoDB indeksleriyle korunur. Parolalar [Argon2id](../backend/accounts/passwords.py) ile işlenir. Biçim denetimi için email-validator eklendi. E-posta sunucularına sorgu gönderilmez.
+
+[İmzalı oturum](../backend/accounts/tokens.py) kişisel bilgi ya da rol içermez. Hesap kimliği ve oturum özeti birlikte doğrulanır. Süre dolumu, çıkış, pasif hesap ve rol değişiklikleri doğrudan sunucuda denetlenir. API üzerinden yetki verme yolu bulunmaz. Üyelik işlemlerinde katalog istemcisinden ayrı, yalnızca aynı kökene çerez gönderen bir istemci kullanılır. Yerel kurulumda yeni bir kalıcı imza anahtarı üretildi. Ortam şablonundaki gizli alan boş kaldı.

@@ -1,6 +1,6 @@
 # Açık sorunlar ve teknik borç
 
-16 Aralık 2026 · [İlerleme](progress.md) · [Yol haritası](roadmap.md)
+17 Aralık 2026 · [İlerleme](progress.md) · [Yol haritası](roadmap.md)
 
 Öncelikler çalışma sırası önerisidir. Yüksek ilgili aşamayı veya yayını etkiler, orta doğruluk ve işletim riskini, düşük belge bakımını gösterir.
 
@@ -74,3 +74,21 @@ Yerel IMDb örneğindeki 10 film temizdi. Gerçek kişi, kitap, müzik ve platfo
 ## 5.4–5.8 · 17 Aralık 2026
 
 [Üç uyarlama için gerçek kontrol](mongodb_load.md) ready sonucunu verdi. Doğrulayıcılar ve indeksler yerel sunucuda etkin. Bu sonuç farklı film gruplarının veya 4.10 arşiv örneğinin eksik ilişkilerini gidermez. Yedi koleksiyon bu kapsamda boştur. Ek alanlar için kaynak izinleri ve bağımsız doğrulama hâlâ gereklidir. Tek düğümde yarıda kalan yazmalar işlem bazında geri alınmaz. Kontrol ve aynı seçimle yeniden çalışma desteklenir. Otomatik silme yoktur. En fazla üç film için sınanan süre büyük katalog performansını göstermez.
+
+## 6 · 17 Aralık 2026
+
+[Yerel API](backend.md) üç film ve üç yönetmenle doğrulandı. Oyuncu, albüm baskısı, vizyon yılı, tür ve puan verileri bu örnekte yok. Oyuncu ve parça detayları ile dolu analiz örnekleri sentetik testlerle doğrulandı. Boş listeler, eksik sayıları ve ortalama için null beklenir. Postman kontrolleri ve isteğe bağlı yerel testler Aşama 5 örneklerine bağlıdır.
+
+Arama birden fazla koleksiyonu tarayabilir. Kesin toplam, yüksek sayfa numaraları ve toplu sıralama için büyük katalog performansı ölçülmedi. Detaylardaki her ilişki grubu ilk 100 kayıtla sınırlıdır. Fazlası varsa truncated alanı işaretlenir. Kimlik doğrulama ve dış yayın bu aşamaya dahil değildir. Swagger UI ve ReDoc'un varsayılan tarayıcı dosyaları internet bağlantısı gerektirebilir.
+
+## 7 · 17 Aralık 2026
+
+[Arayüz](frontend.md) yerel üç filmle sınandı. Oyuncu ve parça kayıtları bu katalogda boş olduğundan dolu oyuncu ve baskı ekranları sentetik verilerle test edildi. Kişi seçicileri her görevde ilk 100 kayıtla, ana sayfa tanıtımı ilk 12 kayıt arasından üç filmle sınırlıdır. Eksik film yılı, tür veya puan üzerinden yapılan filtreler gerçek katalogda boş dönebilir. Müzik bölümü katalog bilgisi içerir, ses oynatma hizmeti yoktur.
+
+Chrome testleri 320–1.440 piksel genişliklerini kapsar. Fiziksel telefon veya başka tarayıcı motorlarında doğrulama yapılmadı. Dört temsili yerel görsel ve üç kısa tanıtım yazısı mevcut örneklerle sınırlı. Yeni filmler kendi başlıklarıyla gösterilir. Yerel geliştirme ve önizleme doğrulandı. Dış yayına geçilmedi.
+
+## 8 · 17 Aralık 2026
+
+[Üyelik sistemi](membership.md) tek süreçli yerel geliştirme ortamında doğrulandı. HTTP üzerinden yerel çerez kullanılır. Dış yayın için HTTPS, sunucular arası imza anahtarı yönetimi ve ortak hız kontrolü ayrıca ele alınmalıdır. Kayıt ve giriş deneme sınırı süreçteki tüm kullanıcıları birlikte kapsar. E-posta biçimi denetlenir. E-posta doğrulama iletisi, parola sıfırlama, kullanıcı adı ve e-posta değişikliği bu kapsamda yoktur.
+
+Gerçek tarayıcı testi standart geçici üye ile çalıştı. Yöneticiye izin veren akış sentetik hesaplarla sınandı. Kalıcı yönetici oluşturulmadı. Profilde dil ve bölge tercihleri saklanır, arayüz dili değişmez. Yeni kullanıcı oluşturmak için katalog verisi gerekmez.

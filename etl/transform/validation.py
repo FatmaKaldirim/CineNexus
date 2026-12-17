@@ -316,17 +316,29 @@ def validate(movies: Any, *, people: dict | None = None, books: dict | None = No
          ("soundtracks", "composers", "membership", "usage", "spotify")),
         ("platforms", platforms, ("providers", "regions"), ("observations", "offers")),
     ):
+        optional = name in ("books", "music")
         if graph is None:
-            missing.append(name)
+            if not optional:
+                missing.append(name)
             continue
         audit.here = name, 0
         if (not isinstance(graph, dict) or any(not isinstance(graph.get(k), dict) for k in indexes)
                 or any(not isinstance(graph.get(k), list) for k in edges)):
             audit.flag("invalid_" + name + "_graph", "critical")
             continue
-        if not any(graph[k] for k in edges if k not in ("spotify", "membership", "editions", "authorships")):
+        if not optional and not any(graph[k] for k in edges):
             missing.append(name)
-        if graph.get("review") or graph.get("invalid_references") or graph.get("conflicts"):
+        # A verified film can have neither a source work nor an album. A failed
+        # track match, identity conflict or unverified link still needs review.
+        pending = graph.get("review")
+        if optional and isinstance(pending, list):
+            pending = [r for r in pending if not (
+                isinstance(r, (tuple, list)) and r and r[0] == "unmatched"
+                and ((name == "books" and len(r) == 3)
+                     or (name == "music" and len(r) == 2))
+                and type(r[1]) is int
+            )]
+        if pending or graph.get("invalid_references") or graph.get("conflicts"):
             audit.flag(name + "_pending", "warning")
         getattr(audit, name)(graph)
     audit.outliers()

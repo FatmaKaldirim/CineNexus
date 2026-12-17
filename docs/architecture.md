@@ -30,9 +30,9 @@ SpotifyClient iki BaseClient taşıyıcısı ile token ve katalog trafiğini ay�
 
 Zarflar kaynağa göre farklılaşır. Yaygın alanlar source, entity_type, source_id, fetched_at, data, status, quality_issues ve errors. Bir kayıt eksik alanlarla başarılı olabilir. Kısmi başarı ve kesilme bilgilerini kaynak belgesine göre incele. data/raw ve data/processed dizinlerinin varlığı kalıcı arşiv oluşturulduğunu göstermez.
 
-## Hedef uygulama ve bağımlılıklar
+## Uygulama ve bağımlılıklar
 
-Aşağıdaki diyagram kavramsal hedeftir. Kesikli oklar planlanan bağlantıları gösterir. Servis sınırları ve şemalar kesinleşmedi.
+Düz oklar çalışan bileşenleri, kesikli oklar planlanan bağlantıları gösterir. Katalog analizleri FastAPI içinde çalışır. İleri analitik ayrı bir bileşen olarak planlanıyor.
 
 ```mermaid
 flowchart TD
@@ -40,17 +40,18 @@ flowchart TD
     E --> T["Kimlik eşleştirme, ilişkiler ve doğrulama"]
     T --> L["İzinli alanlar ve PyMongo"]
     L --> D[("Yerel cinenexus")]
-    D -.-> A["Veri analitiği"]
-    D -.-> B["FastAPI"]
+    D -.-> A["İleri veri analitiği"]
+    D --> B["FastAPI ve katalog analizleri"]
     A -.-> B
     A -.-> R["Öneri sistemi"]
     Y["İzinli verilerle yapay zekâ bileşenleri"] -.-> R
     R -.-> B
-    M["Kullanıcı yönetimi"] -.-> B
-    B -.-> F["React arayüzü"]
+    M["Üyelik ve oturum yönetimi"] --> B
+    M <--> D
+    B --> F["React ve Tailwind CSS arayüzü"]
 ```
 
-etl/transform/validation.py 4.10 denetimlerini gerçekleştirir. etl.pipeline sınırlı film uyarlaması profiliyle [yerel yüklemeyi](mongodb_load.md) çalıştırır. Kullanıcı yerel veritabanını MongoDB Compass ile oluşturdu. backend ve frontend içinde çalışan uygulama doğrulanmadı. FastAPI veri sunumu, React keşif arayüzü, kullanıcı yönetimi hesap ve tercih işlemleri için planlanıyor. Analitik, öneriler ve yapay zekâ için veri izinleri, yöntemler ve değerlendirme ölçütleri ayrıca ele alınacak. [Veri sözlüğü](data_dictionary.md) ve [eşleştirme taslağı](data_mapping.md) uygulama öncesi referanslardır.
+etl/transform/validation.py 4.10 denetimlerini gerçekleştirir. etl.pipeline sınırlı film uyarlaması profiliyle [yerel yüklemeyi](mongodb_load.md) çalıştırır. Kullanıcı yerel veritabanını MongoDB Compass ile oluşturdu. [FastAPI](backend.md) bu katalogdaki film, kişi, kitap ve müzik ilişkilerini okur. [React arayüzü](frontend.md) katalog bilgilerini gösterir. [Üyelik](membership.md) için iki ayrı koleksiyon kullanılır. Öneriler ve yapay zekâ için veri izinleri, yöntemler ve değerlendirme ölçütleri ayrıca ele alınacak. [Veri sözlüğü](data_dictionary.md) ve [eşleştirme taslağı](data_mapping.md) kaynak alanlarını açıklar.
 
 ## 4.1 — Salt okunur inceleme
 
@@ -103,3 +104,21 @@ etl/load/mongodb_schema.py içindeki validators() her çağrıda 18 bağımsız 
 ## 5.4–5.8 · 17 Aralık 2026
 
 [Komutlar ve veri akışı](mongodb_load.md) · Bağlantı ömrünü mongodb_connection, kurulum ve indeksleri mongodb_setup ile mongodb_indexes yönetir. catalogue mevcut kaynak ve dönüşüm modüllerini bir araya getirir. projection yalnızca doğrulanmış Wikidata alanlarını seçer. mongodb_loader yazmadan önce toplu kontrol yapar. mongodb_audit koleksiyonların tamamındaki referansları denetler. Çevrimiçi sorgular ve MongoDB yazımı ayrı seçeneklerdir.
+
+## 6 · 17 Aralık 2026
+
+[Uygulama fabrikası](../backend/main.py) başlangıçta yerel PyMongo bağlantısını açar ve kapanışta serbest bırakır. Eşzamanlı istekler aynı istemcinin bağlantı havuzunu paylaşır. Veritabanına erişen işlemler FastAPI'nin iş parçacıklarında çalışır. Katalog sorguları için sunucu zaman sınırı 4 saniyedir. [Veri erişim katmanı](../backend/storage.py) gereken alanları seçer ve referansları her koleksiyon için toplu çözer. [Pydantic modelleri](../backend/models.py) HTTP yanıtındaki alanları belirler.
+
+[Film](../backend/movies.py), [kişi](../backend/people.py) ve [eser](../backend/works.py) uç noktaları aynı [parametre modellerini](../backend/queries.py) ve [sayfalama kodunu](../backend/listing.py) kullanır. [Arama](../backend/search.py) sonuçları MongoDB içinde birleştirilir. [Katalog analizleri](../backend/analytics.py) eksik gözlemleri ayrıca sayar. [Hata yanıtları](../backend/errors.py) veritabanı ve doğrulama ayrıntılarını istemciden gizler. [API kılavuzu](backend.md)
+
+## 7 · 17 Aralık 2026
+
+[React arayüzü](frontend.md) tarayıcıda çalışır. [App.jsx](../frontend/src/App.jsx) yönlendirmeyi, Layout ortak menü ve aramayı sağlar. Sayfalar [Resource](../frontend/src/Resource.jsx) üzerinden veri okur. [İstemci](../frontend/src/api.js) yalnızca izinli API yollarını kabul eder, sayfa değişince bekleyen isteği iptal eder ve 12 saniyelik zaman aşımı uygular. Tarayıcı isteklerini [Vite](../frontend/vite.config.js) hem geliştirmede hem önizlemede yerel FastAPI'ye iletir.
+
+[Home](../frontend/src/Home.jsx) film, kitap ve albüm seçkilerini gösterir. [Discover](../frontend/src/Discover.jsx) ve [Filters](../frontend/src/Filters.jsx) ekranında filtreler ve sayfa numarası adres çubuğunda tutulur. [Movie](../frontend/src/Movie.jsx), [People](../frontend/src/People.jsx), [Books](../frontend/src/Books.jsx) ve [Music](../frontend/src/Music.jsx) kayıtlar arası gezinmeyi sağlar. [Search](../frontend/src/Search.jsx) altı katalog türünü tarar. Katalog işlemleri salt okunur. Aşama 8 ile eklenen üyelik akışı ayrı çalışır.
+
+## 8 · 17 Aralık 2026
+
+[Üyelik](membership.md) aynı FastAPI işleminin /api/v1/auth altında çalışan alt uygulamasıdır. [API](../backend/accounts/api.py), [istek modelleri](../backend/accounts/models.py) ve [hesap hizmetleri](../backend/accounts/service.py) katalog yanıtlarından ayrı çalışır. Başlangıçta ana uygulamanın yerel veritabanı bağlantısı paylaşılır. [Koleksiyonlar](../backend/accounts/schema.py) katalog yükleme ve dışa aktarma akışına dahil edilmez.
+
+[React oturum sağlayıcısı](../frontend/src/account/Account.jsx) sayfa yenileme ve sekme değişimlerinde üyeliği sorgular. [Kayıt ve giriş formları](../frontend/src/account/Forms.jsx) ile [profil](../frontend/src/account/Profile.jsx) aynı [HTTP istemcisini](../frontend/src/account/client.js) kullanır. Çerez tarayıcıda, doğrulama ve yetkilendirme sunucuda yönetilir. Katalog erişimi anonim kalır.

@@ -61,6 +61,10 @@ class Config:
     MONGO_URI = os.getenv("MONGO_URI", "mongodb://localhost:27017")
     MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "cinenexus")
 
+    JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "")
+    JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+    ACCESS_TOKEN_EXPIRE_MINUTES = _read_number("ACCESS_TOKEN_EXPIRE_MINUTES", 60)
+
     TMDB_API_KEY = os.getenv("TMDB_API_KEY", "")
     TMDB_ACCESS_TOKEN = os.getenv("TMDB_ACCESS_TOKEN", "")
     TMDB_BASE_URL = os.getenv("TMDB_BASE_URL", "https://api.themoviedb.org/3")

@@ -1,46 +1,46 @@
-# Aşama 5 — Veri tabanı ve Load
+# Güncel aşama 5 — Veri tabanı ve gerçek katalog
 
-17 Aralık 2026 · **8/8 tamamlandı.** [Sonuçlar](mongodb_load.md) · Kullanıcı görev kaydını güncellemeyi ve 5.4–5.8'in tamamını sırayla uygulamayı onayladı. Yerel cinenexus ile sınırlı. Gerçek örnek için sınırlı TMDb ve Wikidata sorgularına izin verildi. TMDb ve IMDb yanıtları bellekte kalır.
+18 Aralık 2026 · Kullanıcı 5. aşamaya dönüşü, görev kaydının değiştirilmesini, gerçek verilerin toplanmasını ve yerel MongoDB'ye yüklenmesini onayladı. [Önceki aşamalar](progress.md)
 
 ## Görevin amacı
 
-Doğrulanmış ve saklama izni bulunan alanları tekrar çalıştırılabilir biçimde MongoDB'ye aktarmak. [Yol haritası](roadmap.md) · [Şema](mongodb_schema.md)
+Üç filmlik örnek sınırını kaldırmak, mevcut verileri koruyarak IMDb arşivlerinden oyuncuları, yönetmenleri, film bilgilerini ve doğrulanabilen isteğe bağlı kitap ve müzik bağlantılarını yüklemek. Katalog API'si ve arayüzde kullanımını doğrulamak.
 
 ## Öğrenilecek teknik kavramlar
 
-PyMongo istemci ömrü, BSON doğrulama, ObjectId referansları, kısmi benzersiz indeksler, güvenli güncelleme, idempotent ETL ve hata sonrası yeniden çalıştırma.
+Akışta TSV işleme, kaynak lisansları, kimlikle eşleştirme, kısmi benzersiz indeks, toplu yazma, tekrarlanabilir güncelleme ve kesintiden sonra devam.
 
 ## Alt görevler
 
 - [x] 5.1 — MongoDB içerisinde CineNexus veri tabanını oluştur.
-- [x] 5.2 — Collection yapılarını tasarla.
-- [x] 5.3 — Veri tabanı şemasını belirle.
-- [x] 5.4 — PyMongo ile bağlantıyı kur.
-- [x] 5.5 — İşlenen verileri MongoDB'ye kaydet.
-- [x] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
-- [x] 5.7 — Veri güncelleme mekanizmasını geliştir.
-- [x] 5.8 — ETL sürecini otomatik çalıştırılabilir hale getir.
+- [x] 5.2 — [Collection yapılarını tasarla.](mongodb_collections.md)
+- [ ] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
+- [ ] 5.4 — PyMongo ile bağlantıyı kur.
+- [ ] 5.5 — İşlenen verileri MongoDB'ye kaydet.
+- [ ] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
+- [ ] 5.7 — Veri güncelleme mekanizmasını geliştir.
+- [ ] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
 
 ## Kullanıcının gerçekleştireceği işlemler
 
-Sonuç raporunu ve istenirse Compass'ta koleksiyonları inceler. Bir sonraki aşamaya geçişe karar verir.
+Yerel kataloğu incelemek. Kişisel kullanım dışına çıkmadan önce hakları ve onayları yeniden değerlendirmek.
 
 ## Codex'in gerçekleştireceği işlemler
 
-Bağlantıyı, 18 doğrulayıcıyı, izinli veri aktarımını, indeksleri, güncelleme ve tek komutlu ETL'yi uygular. Aşama 4.10 uygunluk kontrolünü ve kaynak izinlerini korur. Mevcut kullanıcı kayıtlarını silmez. Canlı çağrıları sınırlar ve sayar.
+Mevcut koleksiyonları ve ilişkileri incele. IMDb arşivlerini ve izinli açık kaynakları kullan. Doğrulanmış kimlikleri koru. Kitap ve müziği isteğe bağlı tut. Oyuncuları ve yönetmenleri bağla. Kademeli yükle, say ve test et. İzinleri ve sınırlamaları belgele.
 
 ## Değiştirilebilecek dosyalar
 
-etl/load, etl/pipeline.py, gerektiğinde kaynak ve yapılandırma yardımcıları, ilgili tests dosyaları, Türkçe kullanım ve proje hafızası belgeleri. Yerel cinenexus üzerinde onaylı doğrulayıcı, kayıt ve indeks işlemleri.
+ETL ve ilgili testler, katalogla ilgili backend ve frontend uyarlamaları, proje hafızası ve kılavuzlar. Git dışında kalan yerel arşivler ve işleme çıktıları.
 
 ## Test senaryoları
 
-Sentetik çevrimdışı testler, bağlantı hataları, gerçek sınırlı örnek, eksik ve izinsiz veri reddi, referanslar, tekrarlı çalıştırma, güncelleme ve indeks doğrulaması. Tam test paketi, derleme, bağımlılık ve Git kapsamı.
+Eksik ve hatalı ilişki ayrımı, farklı kimliklerle kişi kaydı, gerçek arşivler, sınırın aşılması, kademeli yazım, indeksler, güncelleme ve yeniden başlatma, referans bütünlüğü, arama, detay, tam çevrimdışı testler ve tarayıcı.
 
 ## Tamamlanma kriterleri
 
-Her adım ayrı doğrulanır. Testler, kayıt sayıları, canlı denemeler ve açık konular raporlanır. Yükleme uygunluğu doğrulanmadan veri kaydedilmez.
+Örnek sınırı kalkmalı, isteğe bağlı alanları eksik filmler kabul edilmeli, doğrulanmış oyuncular görüntülenebilmeli. Ölçek hedefleri 10.000 film, 30.000 oyuncu, 3.000 yönetmen, 1.000 kitap, 2.000 film müziği. Gerçek sayıları, açık kalan hedefleri ve test sonuçlarını bildir.
 
 ## Kullanıcı onayı gerektiren işlemler
 
-Aşama 6 ve sonrası, planlı arka plan hizmeti, dış veritabanları, silme, commit ve push kapsam dışıdır.
+Üyelik verilerine müdahale, veri silme, yayınlama, yeni kaynak yetkisi veya ücretli erişim, commit, push, yeni görev talimatı ve sonraki aşama bu onayın dışında.

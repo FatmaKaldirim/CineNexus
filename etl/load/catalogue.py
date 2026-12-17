@@ -107,14 +107,14 @@ def acquire(limit: int, attempts: dict[str, int], *,
     return Sample(films, local["records"], entities, observed)
 
 
-def _directors(row: dict) -> dict:
+def _credits(row: dict) -> dict:
     credits = row.get("credits") or {}
     if credits.get("id", row["id"]) != row["id"]:
         raise DataValidationError("Inconsistent credit identity.")
     crew = [r for r in credits.get("crew", []) if r.get("job") == "Director"]
     if not crew:
         raise DataValidationError("No verified director.")
-    return dict(id=row["id"], cast=[], crew=crew)
+    return dict(id=row["id"], cast=credits.get("cast", []), crew=crew)
 
 
 def _region(row: dict) -> dict:
@@ -136,7 +136,7 @@ def transform(sample: Sample) -> dict:
             or catalogue["report"]["matched"] != len(keys)):
         raise DataValidationError("Incomplete film identity match.")
     rows = {r["id"]: r for r in sample.films}
-    credits = [dict(m, credits=_directors(rows[m["tmdb_id"]])) for m in movies]
+    credits = [dict(m, credits=_credits(rows[m["tmdb_id"]])) for m in movies]
     regional = [dict(m, watch_providers=_region(rows[m["tmdb_id"]]),
                      fetched_at=sample.observed_at.isoformat()) for m in movies]
     people = build_relationships(credits)
@@ -148,8 +148,7 @@ def transform(sample: Sample) -> dict:
         raise DataValidationError("Validation refused batch: " + checked["report"]["state"])
     expected = set(rows)
     for section, edges, field in (
-        ("people", "relationships", "tmdb_movie_id"), ("books", "adaptations", "tmdb_id"),
-        ("music", "soundtracks", "movie"), ("platforms", "observations", "tmdb_id"),
+        ("people", "relationships", "tmdb_movie_id"), ("platforms", "observations", "tmdb_id"),
     ):
         if {r[field] for r in graphs[section][edges]} != expected:
             raise DataValidationError("Incomplete relationship coverage.")

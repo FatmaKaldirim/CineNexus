@@ -112,7 +112,7 @@ def test_linked_projection(sample, db):
 
 
 @pytest.mark.parametrize("issue", ["empty", "director", "work", "missing_label", "partial",
-                                   "conflict", "bad_reference", "no_album", "ambiguous"])
+                                   "conflict", "bad_reference", "invalid_album", "ambiguous"])
 def test_invalid_evidence_never_writes(sample, db, issue):
     if issue == "empty":
         sample.imdb.clear()
@@ -128,8 +128,8 @@ def test_invalid_evidence_never_writes(sample, db, issue):
         sample.entities["Q1"]["claims"]["P345"] = ["tt1234567"]
     elif issue == "bad_reference":
         sample.films[0]["credits"]["id"] = 3
-    elif issue == "no_album":
-        del sample.entities["Q1"]["claims"]["P406"]
+    elif issue == "invalid_album":
+        sample.entities["Q1"]["claims"]["P406"] = ["bad"]
     else:
         sample.entities["Q2"]["claims"]["P4985"].append("1")
     with pytest.raises(DataValidationError):

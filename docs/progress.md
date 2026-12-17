@@ -1,6 +1,153 @@
-# Son tamamlanan aşama 5 — Veri tabanı ve Load
+# Aşama 5 — Gerçek katalog için yeniden açıldı
 
-17 Aralık 2026 · 8/8 · [Görevler](current_task.md)
+18 Aralık 2026 · [Görev kaydı](current_task.md) · Yerel veri yüklemesi onaylandı.
+
+- [x] 5.1 Yerel cinenexus mevcut. Başlangıçta üç film, üç yönetmen ve sıfır oyuncu var.
+- [x] 5.2 18 koleksiyon, 50 yönetilen indeks ve 30 referans başlangıç denetiminden geçti. Oyuncu ve yönetmen aynı kişi koleksiyonunda ayrı görev bağlantılarına sahip.
+
+# Önceki aşama 8 — Kullanıcı üyelik sistemi
+
+17 Aralık 2026 · 9/9 · [Üyelik](membership.md)
+
+**8.1** Yerel users koleksiyonu kapalı BSON doğrulayıcısı ve iki benzersiz indeksle kuruldu. Kurulum iki kez sınandı. Önceden hesap yoktu. İki çevrimdışı test geçti.
+
+**8.2** Kayıt modeli, hizmeti ve React formu oluşturuldu. Yetki alanları ve geçersiz girdiler reddediliyor. E-posta biçimini ağsız doğrulayan email-validator eklendi. 11 test geçti. HTTP erişimi güvenlik bileşenlerine bağlı.
+
+**8.3** Kullanıcı adı veya e-posta ile giriş hizmeti ve formu oluşturuldu. Hatalı parola, bilinmeyen ve devre dışı hesaplar aynı hata sonucunu verir. 16 test geçti.
+
+**8.4** Argon2id, ayrı rastgele tuz, eşzamanlı iş sınırı ve bilinmeyen hesap için deneme doğrulaması eklendi. Parolalarda boşluk ve Türkçe karakter korunuyor. 18 test geçti.
+
+**8.5** HS256 imza, zorunlu alanlar, süre, kullanıcı ve oturum özeti doğrulanıyor. user_sessions koleksiyonunda TTL indeksi var. Yerel imza anahtarı yalnız .env içinde üretildi. 25 üyelik ve 45 katalog testi geçti.
+
+**8.6** Giriş, kayıt ve kişisel profil yönlendirmeleri bağlandı. Oturum kapalıyken profil giriş sayfasına gider. Masaüstü giriş ve mobil örnek profil Chrome'da incelendi. Üretim derlemesi geçti.
+
+**8.7** Yalnızca oturum sahibinin görünen ad, biyografi, dil ve bölge tercihleri değiştirilebilir. Kimlik, rol ve doğrulama durumu isteklerine karşı testler dahil 36 test ve derleme geçti.
+
+**8.8** Kullanıcı kendi profilini yönetiyor. Üye sayısı özeti yalnızca yöneticiye açık. Rol değişikliği ve hesap devre dışı bırakma sonraki istekte yeniden kontrol edilir. Yönetici yetkisi verilmeden 39 test ve derleme geçti.
+
+**8.9** Oturum 60 dakika ile sınırlı. Süre dolumu, sunucu tarafında iptal, çıkıştan sonra eski çerezin reddi ve sekme eşitleme sınandı. Yerel tarayıcı testi başarıyla tamamlandı. Geçici kullanıcı ve oturumları temizlendi.
+
+## Aşama 8 sonuçları
+
+[Üyelik kılavuzu](membership.md) · [Mimari ve dosyalar](architecture.md) · [Hesap testleri](../tests/test_accounts.py) · [Yerel üyelik testi](../tests/integration/test_accounts_local.py) · [Sınırlar](known_issues.md)
+
+| 17 Aralık 2026 | Geçti | Başarısız | Atlandı |
+|---|---:|---:|---:|
+| Çevrimdışı üyelik testleri, tam pakete dahil | 47 | 0 | 0 |
+| Python tam proje | 1.606 | 0 | 12 |
+| Python ağ erişimi engelli tekrar | 1.606 | 0 | 12 |
+| Ayrı seçilen accounts_local | 1 | 0 | 0 |
+| Node | 10 | 0 | 0 |
+| Sentetik Chrome | 10 | 0 | 0 |
+| Yerel katalog Chrome | 8 | 0 | 0 |
+
+Varsayılan Python koşularında altı canlı kaynak, IMDb ve MongoDB, üç backend_local ve bir accounts_local testi atlandı. Sonuncusu kendi işaretleyicisi ve geçici süreç bayrağıyla ayrıca geçti. Ağ kısıtlı tekrarda yalnızca Windows asyncio için Python'un kendi yerel soket çiftine izin verildi. Harici bağlantı veya DNS girişimi saptanmadı.
+
+Yerel kayıt, kullanıcı adı ve e-postayla giriş, sayfa yenileme, profil düzenleme, yönetici özetine standart üyeyle erişimin reddi, iki sekmede çıkış ve çıkış sonrası erişim kontrol edildi. Yönetici yetkisi verilmedi. 18 katalog koleksiyonundaki belgelerin sıralı BSON özeti değişmedi. Yeni users ve user_sessions koleksiyonları test sonunda boştu.
+
+Backend ve arayüzde üyelik modülleri, merkezi ayarlar, Python bağımlılığı, testler ve Türkçe belgeler güncellendi. Üretim derlemesi, npm ls, Python derlemesi, pip check ve git diff --check geçti. Ortam dosyalarında aynı 94 değişken adı var. Yerel gizli değerler değişen dosyalarda veya derlenmiş arayüzde bulunmadı.
+
+Aşama 9 başlamadı. Sonraki görev kaydı ve uygulama için kullanıcı onayı bekleniyor. Commit ve push yapılmadı.
+
+# Önceki aşama 7 — Frontend geliştirme
+
+17 Aralık 2026 · 14/14 · [Arayüz](frontend.md)
+
+**7.1** Vite ile React ve React Router kuruldu. Yerel üretim derlemesi geçti. npm bağımlılıkları kilit dosyasına alındı.
+
+**7.2** Tailwind CSS, Vite eklentisiyle bağlandı. Derlenmiş CSS içinde kullanılan yardımcı sınıf görüldü.
+
+**7.3** Koyu zemin, turuncu vurgu, yerel Manrope yazı tipi, özgün simge, odak ve tipografi kuralları tanımlandı. Stil derlemesi geçti.
+
+**7.4** Ana sayfa, keşif, kişiler, kitaplar ve film müzikleri menüsü eklendi. Arama için / kısayolu, menü düğmesi ve içeriğe atlama bağlantısı hazır. Derleme geçti.
+
+**7.5** Üçlü film seçkisi, yönetmen, eser ve albüm bağlantıları ile elle değiştirilen tanıtım görselleri oluşturuldu. Dört özgün WebP dosyası eklendi. Derleme geçti.
+
+**7.6** Film keşif sayfası, sayfa başına 12 film, toplam ve boş sonuç görünümüyle eklendi. Sayfa numarası URL’de tutuluyor. Derleme geçti.
+
+**7.7** Filmdeki izinli bilgiler, çoklu görevler, kitap, besteci ve albüm bağlantıları hazır. Eksik süre, yıl ve puanlar gösterilmiyor. Derleme geçti.
+
+**7.8** Oyuncu listesi, eksik kayıt durumu ve karakterleri ayrı gösteren filmografi eklendi. Derleme geçti.
+
+**7.9** Yönetmen listesi ve yönettiği filmler eklendi. Genel kişi aramaları tüm görevleri içeren profile açılıyor. Derleme geçti.
+
+**7.10** Kitap, yazar, baskı ve film uyarlaması bağlantıları ile ana sayfada Kitaptan perdeye bölümü oluşturuldu. Derleme geçti.
+
+**7.11** Film müziği albümleri, besteciler, bağlı filmler, baskılar ve sıralı parça ekranları hazır. Derleme geçti.
+
+**7.12** Altı türde arama, bölüm içi arama, filtreler, sıralama ve sayfalama eklendi. Geçersiz yıl aralığı istekten önce engelleniyor. Derleme geçti.
+
+**7.13** Yerel Vite yönlendirmesi ile aynı kaynaktan FastAPI bağlantısı kuruldu. 10 ağsız Node testi geçti. Chrome'da Dune, yönetmen profili ve 'yuzuk' araması üç filmlik katalogla doğrulandı.
+
+**7.14** Mobil menü, dar ekran tanıtımı, kartlar ve filtreler tamamlandı. Panel kapatıldığında kişi seçimi korunuyor. 320–1.440 piksel arasındaki dokuz genişlikte yedi sayfada yatay taşma görülmedi. 10 Node, 6 sentetik ve 8 yerel tarayıcı testi geçti.
+
+## Aşama 7 sonuçları
+
+[Arayüz kılavuzu](frontend.md) · [Sayfalar](../frontend/src/App.jsx) · [Mimari](architecture.md) · [Tasarım görselleri](frontend_visuals.md) · [Açık konular](known_issues.md)
+
+| 17 Aralık 2026 | Geçti | Başarısız | Atlandı |
+|---|---:|---:|---:|
+| [Node testleri](../frontend/tests/catalogue.test.mjs) | 10 | 0 | 0 |
+| [Sentetik Chrome testleri](../frontend/tests/offline.spec.js) | 6 | 0 | 0 |
+| [Yerel katalog ve Chrome](../frontend/tests/local.spec.js) | 8 | 0 | 0 |
+| Python tam proje | 1.559 | 0 | 11 |
+
+React, Vite, Tailwind CSS, React Router, yerel Manrope yazı tipi, Lucide simgeleri ve Playwright testleri frontend dizinine eklendi. Üretim derlemesi ve npm ls geçti. Python derlemesi, pip check, git diff --check, çalışma kapsamı ve yeni dosya kontrolleri geçti. Ortam şablonunda ve yerel ayarlarda aynı 94 değişken adı var. Değişen ve yeni dosyalarda yerel gizli değer eşleşmesi saptanmadı.
+
+Python koşusunda varsayılan olarak kapalı altı canlı kaynak, IMDb arşivi, MongoDB ve üç backend_local testi atlandı. Ayrı arayüz koşusu yerel Vite önizleme sunucusu, FastAPI ve MongoDB ile yapıldı. Harici kataloglara başvurulmadı. Yerel tarayıcı koşularından önce ve sonra 18 koleksiyonun sıralı BSON içeriğinin özeti aynıydı.
+
+İlk tarayıcı koşularında metin seçicileri ve sayfanın hazır olmasını bekleme adımı düzeltildi. Mobil kontrolde panelin kapatılmasının henüz uygulanmamış yönetmen seçimini kaybettirdiği görüldü. Seçiciler açıldıktan sonra korunuyor. Bu durum için eklenen test geçti. Yedi sayfa 320, 375, 390, 680, 720, 820, 1.024, 1.280 ve 1.440 pikselde kontrol edildi.
+
+Aşama 7 kapanışında üyelik sistemi için kullanıcı onayı bekleniyordu. Commit ve push yapılmadı.
+
+# Önceki aşama 6 — Backend geliştirme
+
+17 Aralık 2026 · 11/11 · [Backend](backend.md)
+
+**6.1** FastAPI uygulama fabrikası ve /health, /docs, /openapi.json kontrolü geçti.
+
+**6.2** Mevcut yerel bağlantı bir kez açılıp kapanıyor. İki çevrimdışı test ve yerel /ready başarılı.
+
+**6.3** Film listesinde izinli alanlar ve JSON kimlik dönüşümü test edildi.
+
+**6.4** Film detayı dört kimlik biçimiyle sınandı. 8 test geçti. Yerel Dune ve Baba sorguları 200 döndü.
+
+**6.5** Oyuncu ve yönetmen listeleri ile görev bazlı profiller eklendi. Yerelde üç yönetmen ve boş oyuncu listesi doğrulandı. Bir oyuncunun iki karakteri sentetik örnekte korundu.
+
+**6.6** Film, eser ve müzik ilişkileri ile yazar, sanatçı ve baskı detayları doğrulandı. Dune, Frank Herbert ve Hans Zimmer yerelde 200 döndü. 11 test geçti.
+
+**6.7** Altı katalog türünde literal arama çalışıyor. Türkçe ve ASCII eşleştirmesi, özel karakterler ve geçersiz isteklerle 19 test geçti.
+
+**6.8** Film filtreleri, yönetmen ve oyuncu kimliği, eser yılı, rol ve başlık aramaları ile kararlı sıralama eklendi. 27 test geçti. Peter Jackson ve 1965 filtreleri birer sonuç verdi.
+
+**6.9** Dört analiz endpoint'i doğrulandı. Yıl ve tür dağılımı ile puan ölçümleri eksik verileri ayrıca gösteriyor. 29 test geçti.
+
+**6.10** Tüm liste ve aramalarda sınırlandırılmış sayfalar ile hata modeli tamamlandı. Eksik _id koruması eklendi. 42 çevrimdışı test geçti. 404, 422 ve sayfa kontrolleri yerelde doğrulandı.
+
+**6.11** Swagger UI içinde 23 GET işlemi görüldü. Tarayıcıdan çalıştırılan film listesi 200 ile üç film döndürdü. [Postman koleksiyonu](../backend/CineNexus.postman_collection.json) Newman 6.2.3 ile çalıştırıldı. 31 istek ve 62 doğrulamanın tamamı geçti.
+
+## Aşama 6 sonuçları
+
+[API kılavuzu](backend.md) · [FastAPI uygulaması](../backend/main.py) · [Mimari ve modüller](architecture.md) · [Çevrimdışı testler](../tests/test_backend.py) · [Yerel testler](../tests/integration/test_backend_local.py)
+
+| 17 Aralık 2026 | Geçti | Başarısız | Atlandı |
+|---|---:|---:|---:|
+| Çevrimdışı backend | 45 | 0 | 0 |
+| Ayrı seçilen backend_local | 3 | 0 | 0 |
+| Tam proje | 1.559 | 0 | 11 |
+| Ağ erişimi engellenen tekrar | 1.559 | 0 | 11 |
+
+Tam koşularda altı canlı kaynak, yerel IMDb ve MongoDB ile üç backend_local testi varsayılan olarak kapalıydı. Üç backend_local testi kendi işaretleyicisi ve geçici süreç bayrağıyla ayrıca çalıştırıldı. Her testin öncesinde ve sonrasında 18 koleksiyondaki belgelerin sıralı BSON özeti aynı kaldı. Harici veri kaynakları çağrılmadı.
+
+İlk ağ denetimi Windows'ta asyncio olay döngüsünün kendi soket çiftini de engelledi ve 40 test başlayamadı. Denetim yalnızca Python socketpair işlevinin kendi yerel dinleyicisine bağlanmasına izin verilerek tekrarlandı. Dış bağlantı veya DNS girişimi saptanmadı. Uygulama ve testler bu tekrar için değiştirilmedi.
+
+Derleme, pip check, Git boşluk ve kapsam kontrolleri geçti. Ortam dosyaları aynı 94 ayar adını içeriyor. Değişen ve yeni dosyalarda yerel gizli değer eşleşmesi görülmedi. Yeni proje bağımlılığı eklenmedi.
+
+Mevcut katalog üç film, üç yönetmen, üç kitap, üç yazar, üç albüm ve üç müzik sanatçısı içeriyor. [Eksik alanlar ve sınırlar](known_issues.md) kaydedildi. Aşama 6 kapanışında frontend için kullanıcı onayı bekleniyordu.
+
+# Önceki aşama 5 — Veri tabanı ve Load
+
+17 Aralık 2026 · 8/8 · [Yükleme](mongodb_load.md)
 
 **5.4** PyMongo ile MongoDB 8.0.38 ping başarılı. Yerel cinenexus içinde tek boş movies koleksiyonu görüldü. 8 çevrimdışı bağlantı testi geçti. Sunucu tek düğümlü ve replika seti yok.
 
@@ -16,7 +163,7 @@
 
 52 yeni çevrimdışı test geçti. Tam pakette ve ağ erişimi engelli tekrarında ayrı ayrı 1.514 geçti, 0 başarısız, 8 atlandı. Altı canlı kaynak testi ve iki yerel entegrasyon testi varsayılan koşuda devre dışıydı. MongoDB yerel testi ayrıca seçilerek çalıştırıldı ve geçti. Sunucuda geçerli ve hatalı belge kontrolü koleksiyona deneme verisi yazmadan sınandı. Derleme, pip check ve git diff --check başarılı. Ortam dosyalarında aynı 94 değişken adı var.
 
-Son durum 33 Wikidata içerik ve ilişki belgesi ile 4 çalışma özeti. Kapsam üç uyarlama için sınırlı bir profildir. Tam IMDb arşivi aktarılmadı. Yedi koleksiyon bu profilde boş. İzinler ve tek düğümlü sunucu kısıtları [açık sorunlarda](known_issues.md). Aşama 6 başlamadı, kullanıcı onayı bekleniyor.
+Son durum 33 Wikidata içerik ve ilişki belgesi ile 4 çalışma özeti. Kapsam üç uyarlama için sınırlı bir profildir. Tam IMDb arşivi aktarılmadı. Yedi koleksiyon bu profilde boş. İzinler ve tek düğümlü sunucu kısıtları [açık sorunlarda](known_issues.md). Aşama 5 kapanışında Aşama 6 için kullanıcı onayı bekleniyordu.
 
 # Önceki aşama 5.3 — Veri tabanı şemasını belirle
 

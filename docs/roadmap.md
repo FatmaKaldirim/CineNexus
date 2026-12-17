@@ -1,6 +1,6 @@
 # CineNexus yol haritası
 
-16 Aralık 2026 · [İlerleme](progress.md) · [Açık sorunlar](known_issues.md)
+18 Aralık 2026 · [İlerleme](progress.md) · [Açık sorunlar](known_issues.md)
 
 İşaretli kutu tamamlanan kapsamı gösterir. Açık kutuların durumu metinde belirtilir. Numaralar kullanıcı geçmişinden alınmıştır. Özgün planın doğrulanmayan bölümleri için numara atanmadı.
 
@@ -276,52 +276,52 @@ Uygulamalı eğitim kullanıcı kararıyla ertelendi. Kullanıcı açıkça uygu
 ## AŞAMA 5 – Veri tabanı – Load
 - [x] 5.1 — MongoDB içerisinde CineNexus veri tabanını oluştur.
 - [x] 5.2 — [Collection yapılarını tasarla.](mongodb_collections.md)
-- [x] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
-- [x] 5.4 — PyMongo ile bağlantıyı kur.
-- [x] 5.5 — İşlenen verileri MongoDB'ye kaydet.
-- [x] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
-- [x] 5.7 — Veri güncelleme mekanizmasını geliştir.
-- [x] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
+- [ ] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
+- [ ] 5.4 — PyMongo ile bağlantıyı kur.
+- [ ] 5.5 — İşlenen verileri MongoDB'ye kaydet.
+- [ ] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
+- [ ] 5.7 — Veri güncelleme mekanizmasını geliştir.
+- [ ] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
 
 ## AŞAMA 6 – Backend geliştirme
-- [ ] FastAPI projesini oluştur.
-- [ ] MongoDB bağlantısını backend'e entegre et.
-- [ ] Film listeleme endpoint'ini oluştur.
-- [ ] Film detay endpoint'ini oluştur.
-- [ ] Oyuncu ve yönetmen endpoint'lerini oluştur.
-- [ ] Kitap ve müzik endpoint'lerini oluştur.
-- [ ] Arama fonksiyonunu geliştir.
-- [ ] Filtreleme ve sıralama fonksiyonlarını geliştir.
-- [ ] Analiz endpoint'lerini oluştur.
-- [ ] Sayfalama ve hata yönetimini geliştir.
-- [ ] Swagger ve Postman ile test et.
+- [x] 6.1 — FastAPI projesini oluştur.
+- [x] 6.2 — MongoDB bağlantısını backend'e entegre et.
+- [x] 6.3 — Film listeleme endpoint'ini oluştur.
+- [x] 6.4 — Film detay endpoint'ini oluştur.
+- [x] 6.5 — Oyuncu ve yönetmen endpoint'lerini oluştur.
+- [x] 6.6 — Kitap ve müzik endpoint'lerini oluştur.
+- [x] 6.7 — Arama fonksiyonunu geliştir.
+- [x] 6.8 — Filtreleme ve sıralama fonksiyonlarını geliştir.
+- [x] 6.9 — Analiz endpoint'lerini oluştur.
+- [x] 6.10 — Sayfalama ve hata yönetimini geliştir.
+- [x] 6.11 — [Swagger ve Postman ile test et.](backend.md)
 
 ## AŞAMA 7 – Frontend geliştirme
-- [ ] React projesini oluştur.
-- [ ] Tailwind CSS yapılandırmasını tamamla.
-- [ ] Renk paleti, tipografi ve genel arayüz tasarımını belirle.
-- [ ] Navigasyon menüsünü oluştur.
-- [ ] Ana sayfayı geliştir.
-- [ ] Film keşfetme sayfasını oluştur.
-- [ ] Film detay sayfasını oluştur.
-- [ ] Oyuncu profil sayfasını oluştur.
-- [ ] Yönetmen profil sayfasını oluştur.
-- [ ] Kitap uyarlamaları bölümünü oluştur.
-- [ ] Film müzikleri bölümünü oluştur.
-- [ ] Arama ve filtreleme arayüzünü geliştir.
-- [ ] Frontend ile backend bağlantısını kur.
-- [ ] Mobil uyumlu tasarımı tamamla.
+- [x] 7.1 — React projesini oluştur.
+- [x] 7.2 — Tailwind CSS yapılandırmasını tamamla.
+- [x] 7.3 — Renk paleti, tipografi ve genel arayüz tasarımını belirle.
+- [x] 7.4 — Navigasyon menüsünü oluştur.
+- [x] 7.5 — Ana sayfayı geliştir.
+- [x] 7.6 — Film keşfetme sayfasını oluştur.
+- [x] 7.7 — Film detay sayfasını oluştur.
+- [x] 7.8 — Oyuncu profil sayfasını oluştur.
+- [x] 7.9 — Yönetmen profil sayfasını oluştur.
+- [x] 7.10 — Kitap uyarlamaları bölümünü oluştur.
+- [x] 7.11 — Film müzikleri bölümünü oluştur.
+- [x] 7.12 — Arama ve filtreleme arayüzünü geliştir.
+- [x] 7.13 — Frontend ile backend bağlantısını kur.
+- [x] 7.14 — [Mobil uyumlu tasarımı tamamla.](frontend.md)
 
 ## AŞAMA 8 – Kullanıcı üyelik sistemi
-- [ ] Kullanıcı collection yapısını oluştur.
-- [ ] Kullanıcı kayıt sistemini geliştir.
-- [ ] Kullanıcı giriş sistemini geliştir.
-- [ ] Parola hashleme mekanizmasını oluştur.
-- [ ] JWT kimlik doğrulama sistemini geliştir.
-- [ ] Kullanıcı profil sayfasını oluştur.
-- [ ] Profil düzenleme özelliğini ekle.
-- [ ] Kullanıcı ve yönetici yetkilendirmesini oluştur.
-- [ ] Oturum ve çıkış işlemlerini geliştir.
+- [x] 8.1 — Kullanıcı collection yapısını oluştur.
+- [x] 8.2 — Kullanıcı kayıt sistemini geliştir.
+- [x] 8.3 — Kullanıcı giriş sistemini geliştir.
+- [x] 8.4 — Parola hashleme mekanizmasını oluştur.
+- [x] 8.5 — JWT kimlik doğrulama sistemini geliştir.
+- [x] 8.6 — Kullanıcı profil sayfasını oluştur.
+- [x] 8.7 — Profil düzenleme özelliğini ekle.
+- [x] 8.8 — Kullanıcı ve yönetici yetkilendirmesini oluştur.
+- [x] 8.9 — [Oturum ve çıkış işlemlerini geliştir.](membership.md)
 
 ## AŞAMA 9 – Kişisel sinema deneyimi ve film maratonları
 - [ ] Favorilere film ekleme ve çıkarma özelliğini oluştur.
