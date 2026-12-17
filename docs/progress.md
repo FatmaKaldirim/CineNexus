@@ -1,4 +1,48 @@
-# Son tamamlanan aşama 4.10 — Veri Doğruluğunun Kontrol Edilmesi
+# Son tamamlanan aşama 5 — Veri tabanı ve Load
+
+17 Aralık 2026 · 8/8 · [Görevler](current_task.md)
+
+**5.4** PyMongo ile MongoDB 8.0.38 ping başarılı. Yerel cinenexus içinde tek boş movies koleksiyonu görüldü. 8 çevrimdışı bağlantı testi geçti. Sunucu tek düğümlü ve replika seti yok.
+
+**5.5** 18 doğrulayıcı kuruldu ve geri okundu. Dune, Yüzük Kardeşliği ve Baba için 39/39 kontrol temiz. Wikidata alanlarından 33 belge ve bir doğrulama özeti yüklendi. 30 bağlantı doğrulandı. Hazırlık dahil TMDb 6, Wikidata 8 HTTP denemesi. 6 kurulum ve 14 yükleme testi geçti.
+
+**5.6** 18 koleksiyonda uygulamaya ait 50 indeks kuruldu. 32 benzersiz indeks dahil. İkinci kurulumda aynı tanımlar doğrulandı, _id indeksleriyle toplam 68. 4 odaklı test geçti.
+
+**5.7** Sürüm ve zaman kontrollü güncelleme ile üç kitap için Wikidata yayın yılı eklendi (1 ek WDQS isteği). _id ve created_at korundu. İlk tekrarda 3 güncelleme, ikincide 33 değişmeyen kayıt ve 0 yeni içerik. Günlükler çalışma bazında ayrı. 17 yükleme testi geçti.
+
+**5.8** Tek komutlu canlı işlem başarıyla tamamlandı. Son koşuda 6 TMDb, 7 Wikidata denemesi, yerel IMDb kontrolü, 39 temiz kontrol, 33 değişmeyen içerik, 0 yeni içerik ve 0 güncelleme. 30 geçerli referans ve 0 sahipsiz bağlantı. Hazırlıkla birlikte 5.4–5.8 toplamı 12 TMDb ve 16 Wikidata HTTP denemesi.
+
+[Yükleme ve komutlar](mongodb_load.md) · Değişiklikler etl/load, etl/pipeline.py, Wikidata P4985 izin listesi, bunların çevrimdışı testleri, MongoDB yerel entegrasyon testi ve proje belgelerini kapsar.
+
+52 yeni çevrimdışı test geçti. Tam pakette ve ağ erişimi engelli tekrarında ayrı ayrı 1.514 geçti, 0 başarısız, 8 atlandı. Altı canlı kaynak testi ve iki yerel entegrasyon testi varsayılan koşuda devre dışıydı. MongoDB yerel testi ayrıca seçilerek çalıştırıldı ve geçti. Sunucuda geçerli ve hatalı belge kontrolü koleksiyona deneme verisi yazmadan sınandı. Derleme, pip check ve git diff --check başarılı. Ortam dosyalarında aynı 94 değişken adı var.
+
+Son durum 33 Wikidata içerik ve ilişki belgesi ile 4 çalışma özeti. Kapsam üç uyarlama için sınırlı bir profildir. Tam IMDb arşivi aktarılmadı. Yedi koleksiyon bu profilde boş. İzinler ve tek düğümlü sunucu kısıtları [açık sorunlarda](known_issues.md). Aşama 6 başlamadı, kullanıcı onayı bekleniyor.
+
+# Önceki aşama 5.3 — Veri tabanı şemasını belirle
+
+17 Aralık 2026 · 4/4 · [Şema](mongodb_schema.md)
+
+[Şema ve koşullu kurallar](mongodb_schema.md) · [Tanımlar](../etl/load/mongodb_schema.py) · [Çevrimdışı testler](../tests/test_mongodb_schema.py)
+
+18 koleksiyon için zorunlu alanlar, BSON tipleri ve referanslar belirlendi. Görev kaydı, yol haritası, mimari, kararlar, veri eşlemesi ve açık sorunlar güncellendi.
+
+79 odaklı test geçti. Tam paket ve ağ engelli tekrarda ayrı ayrı 1.462 geçti, 0 başarısız, 7 atlandı. Altı canlı API testi ve bir yerel IMDb entegrasyon testi kapalıydı. compileall, pip check ve git diff --check başarılı. Ortam dosyalarındaki 94 değişken adı eşleşti.
+
+MongoDB sunucusuna bağlanılmadı. Doğrulayıcılar kurulmadı ve veri yazılmadı. Belge dışı bütünlük, izinler ve 4.10 gerçek örnekleminin partial durumu açık. Sıradaki 5.4 PyMongo bağlantısı kullanıcı onayı bekliyor.
+
+# Önceki aşama 5.2 — Collection yapılarını tasarla
+
+17 Aralık 2026 · 4/4 · [5.2 tasarımı](mongodb_collections.md)
+
+[Koleksiyon tasarımı ve diyagram](mongodb_collections.md) · 18 mantıksal koleksiyon. movies zaten vardı. MongoDB'ye yazılmadı. Tasarım belgesi, tests/test_collection_design.py, görev, yol haritası, ilerleme, mimari, kararlar, veri eşlemesi ve açık sorunlar güncellendi.
+
+Yedi odaklı test geçti. Tam paket ve ağ engelli tekrarda ayrı ayrı 1.383 geçti, 0 başarısız, 7 atlandı. Altı canlı kaynak ve bir yerel IMDb testi kapalıydı. Derleme, pip check ve git diff --check başarılı. Yerel örneğin partial durumu ve saklama izinleri açık. 5.3 veri tabanı şeması başlamadı ve kullanıcı onayı bekliyor.
+
+# Önceki aşama 5.1 — Yerel veritabanı
+
+17 Aralık 2026 · Kullanıcı MongoDB Compass ile cinenexus veritabanını ve movies koleksiyonunu oluşturdu. Salt okunur kontrolde ping başarılı, veritabanı adı doğru, movies türü collection ve içerik boştu. İlk listeleme çağrısındaki desteklenmeyen filtre kaldırılarak doğrulama tamamlandı. Bu kontrol uygulama bağlantısı kurmaz.
+
+# Önceki aşama 4.10 — Veri Doğruluğunun Kontrol Edilmesi
 
 17 Aralık 2026 · 25/25 · [Görevler](current_task.md)
 

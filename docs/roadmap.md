@@ -273,17 +273,15 @@ Uygulamalı eğitim kullanıcı kararıyla ertelendi. Kullanıcı açıkça uygu
   - [x] 24. Teknik dokümantasyon ve kalıcı hafızanın güncellenmesi
   - [x] 25. Aşama sonu sonuç raporunun hazırlanması
 
-Kalan özgün plan aşağıdadır. Bu liste uygulama onayı vermez.
-
 ## AŞAMA 5 – Veri tabanı – Load
-- [ ] MongoDB içerisinde CineNexus veri tabanını oluştur.
-- [ ] Collection yapılarını tasarla.
-- [ ] Veri tabanı şemasını belirle.
-- [ ] PyMongo ile bağlantıyı kur.
-- [ ] İşlenen verileri MongoDB'ye kaydet.
-- [ ] Benzersiz kayıt ve indeks yapılarını oluştur.
-- [ ] Veri güncelleme mekanizmasını geliştir.
-- [ ] ETL sürecini otomatik çalıştırılabilir hale getir.
+- [x] 5.1 — MongoDB içerisinde CineNexus veri tabanını oluştur.
+- [x] 5.2 — [Collection yapılarını tasarla.](mongodb_collections.md)
+- [x] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
+- [x] 5.4 — PyMongo ile bağlantıyı kur.
+- [x] 5.5 — İşlenen verileri MongoDB'ye kaydet.
+- [x] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
+- [x] 5.7 — Veri güncelleme mekanizmasını geliştir.
+- [x] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
 
 ## AŞAMA 6 – Backend geliştirme
 - [ ] FastAPI projesini oluştur.

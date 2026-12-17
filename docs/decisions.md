@@ -58,3 +58,15 @@ Türkiye varsayılan bölgedir. TMDb / JustWatch teklifleri gözlem anıyla sın
 ## 4.10 · 17 Aralık 2026
 
 Kritik hata ve kayıt hatası aktarımı engeller. Eksik kapsam partial, tam kapsamdaki uyarı review üretir. Yalnız ready uygun kabul edilir. Aykırı değerler silinmez. [Kontroller](validation.md)
+
+## 5.2 · 17 Aralık 2026
+
+Film kartında birlikte okunan güncel ve sınırlı değerler gömülür. Paylaşılan profiller, birden çok görev, eser ve baskılar, kayıtların albümdeki yerleri ile ülke gözlemleri referanslarla ayrılır. Film kartı az sayıda okuma gerektirir. Ayrıntılar için ek sorgular gerekir. [Koleksiyon tasarımı](mongodb_collections.md)
+
+## 5.3 · 17 Aralık 2026
+
+Dahili referanslar ObjectId, kaynak kimlikleri kendi tipleriyle tutulur. En az bir TMDb veya IMDb film kimliği gerekir. Bilinmeyen isteğe bağlı alanlar atlanır. Sınırlı listeler, kapalı nesneler, koşullu müzik hedefleri ve erişim gözlemleri tanımlandı. Bu kurallar belge dışı bütünlük ve izin kontrollerinden bağımsızdır. [18 koleksiyonun şeması](mongodb_schema.md)
+
+## 5.4–5.8 · 17 Aralık 2026
+
+Yerel hedefle sınırlı, varsayılan olarak yazmayan komut satırı akışı seçildi. Kimlik eşleştirmesi ve TR erişim gözlemleri geçici olarak işlenir. Kalıcı içerik yalnız Wikidata alanlarından üretilir. Kitap uyarlaması ve albüm kanıtı olmayan film bu profile uygun değildir. Tek sunucuda tüm işlem için işlem bütünlüğü varsayılmaz. Benzersiz anahtarlar, sürüm denetimi ve tekrar çalıştırma kullanılır. [Gerekçe ve sınırlar](mongodb_load.md)

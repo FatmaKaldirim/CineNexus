@@ -17,7 +17,7 @@
 | Yüksek | İnceleme bekliyor | IMDb kullanım kapsamı, Google Books saklama ve atıf, Spotify koşulları, MusicBrainz veri sınıfları, görsel hakları ve diğer kaynak lisansları | Kalıcı yükleme, yayın ve yapay zekâ öncesi | [Kaynak koşullarını](data_sources.md) kullanım amacı ve alan bazında yeniden doğrula |
 | Orta | Bilinçli boş | OMDB_API_KEY ve JWT_SECRET_KEY tanımlı ancak boş. Mevcut çevrimdışı testleri engellemiyor | İlgili kaynak veya kullanıcı yönetimi öncesi | Yalnız gerekirse güvenli yerel yapılandırma sağla. Değerleri belgeleme |
 | Düşük | Tarihsel bilgi | data_sources.md MusicBrainz için beklemede, data_mapping.md IMDb için işleme bekliyor diyor | Belge bakımı | Güncel kanıt için ilerleme ve entegrasyon kayıtlarını kullan |
-| Orta | Ertelendi | Temizleme, normalizasyon, birleşim, NumPy, MongoDB ve kullanıcı katmanları | 4 ve sonrası | Kullanıcı onayıyla ayrı aşamalarda ele al |
+| Orta | Kısmi | Yerel aktarım sınırlı profilde doğrulandı. Geniş katalog ve kullanıcı katmanları açık | 5 ve sonrası | [İlerleme](progress.md) |
 
 Gerçek servis testlerini sorun listesi nedeniyle kendiliğinden etkinleştirme. Kaynak ve aşama bazında güncel talebi izle.
 
@@ -62,3 +62,15 @@ GG kodu 10 filmde desteklenen bölge diziniyle çelişti. Bir geçersiz bölge g
 ## 4.10 · 17 Aralık 2026
 
 Yerel IMDb örneğindeki 10 film temizdi. Gerçek kişi, kitap, müzik ve platform grafikleriyle birlikte aktarım uygunluğu doğrulanmadı. Sonuç partial. [Kontroller](validation.md)
+
+## 5.2 · 17 Aralık 2026
+
+18 koleksiyon düzeyindeki tasarım sentetik kayıtlarla sınandı. Gerçek birleşik örnek hâlâ partial. İzin durumu belirsiz veriler, özellikle teklif geçmişi için kalıcı saklama yetkisi varsayılmadı. MongoDB performansı ve yazma davranışı sınanmadı. [Koleksiyon tasarımı](mongodb_collections.md)
+
+## 5.3 · 17 Aralık 2026
+
+Çevrimdışı testler BSON dönüşümünü ve kullanılan şema anahtarlarını sınadı. 5.3 sırasında sunucu kurulumu yapılmadı. Yerel doğrulama 5.5 ve 5.8 kayıtlarında yer alır. Referans hedeflerinin varlığı, kaynak izinleri ve gerçek örneklemin partial durumu açık. 5.3 sırasında uygulama bağlantısı ve yazımı yapılmadı. [18 koleksiyonun şeması](mongodb_schema.md)
+
+## 5.4–5.8 · 17 Aralık 2026
+
+[Üç uyarlama için gerçek kontrol](mongodb_load.md) ready sonucunu verdi. Doğrulayıcılar ve indeksler yerel sunucuda etkin. Bu sonuç farklı film gruplarının veya 4.10 arşiv örneğinin eksik ilişkilerini gidermez. Yedi koleksiyon bu kapsamda boştur. Ek alanlar için kaynak izinleri ve bağımsız doğrulama hâlâ gereklidir. Tek düğümde yarıda kalan yazmalar işlem bazında geri alınmaz. Kontrol ve aynı seçimle yeniden çalışma desteklenir. Otomatik silme yoktur. En fazla üç film için sınanan süre büyük katalog performansını göstermez.

@@ -1858,3 +1858,15 @@ Film TMDb kimliği, provider_id, region ve access_type ilişkiyi belirler. obser
 ## 4.10 · 17 Aralık 2026
 
 4.5 movies kayıtları ile 4.6–4.9 grafiklerini validate girdilerine aktar. Hata konumları bölüm ve sıfır tabanlı satır sırasıdır. Kaynak satırları değiştirilmez. [Kontroller](validation.md)
+
+## 5.2 · 17 Aralık 2026
+
+Dönüşüm çıktıları ve hedef koleksiyonların eşlemesi aşağıdaki tasarımda yer alır. Önceki yükleme sırası kavramsal veri gruplarını anlatır. Yalnız IMDb kimliği olan filmler için tmdb_id üzerinden verilen örnek tek başına yeterli değildir. Gözlem geçmişi ve baskı kimlikleri ayrı değerlendirilir. [Koleksiyon tasarımı](mongodb_collections.md)
+
+## 5.3 · 17 Aralık 2026
+
+4.5–4.10 anahtarları fiziksel belgeye doğrudan kopyalanmaz. Örneğin film:tmdb:… metni movies._id referansına, sağlayıcı numarası watch_providers._id referansına çözülür. Dönüşümdeki source ve sources ham nesneleri taşınmaz. Sözlük farkları, alanlar ve doğrulama sınırları şema belgesindedir. [18 koleksiyonun şeması](mongodb_schema.md)
+
+## 5.4–5.8 · 17 Aralık 2026
+
+[Etkin yükleme profili](mongodb_load.md) P4947 ve P345 ile filmleri, P57 ve P4985 ile yönetmenleri teyit eder. P144, P31, P50 ve tek anlamlı P577 eser, yazarlık ve yayın yılını sağlar. P406, P436, P86 ve P434 albüm ve besteci bağlantılarını oluşturur. Film, eser ve kişi bağlantılarında dahili ObjectId kullanılır. Platform sorgusu kalıcı içerik oluşturmaz.

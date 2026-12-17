@@ -1,6 +1,6 @@
 # CineNexus teknik mimarisi
 
-16 Aralık 2026 · [Kararlar](decisions.md) · [Durum](progress.md)
+17 Aralık 2026 · [Kararlar](decisions.md) · [Durum](progress.md)
 
 ## Çalışan veri toplama katmanı
 
@@ -36,10 +36,10 @@ Aşağıdaki diyagram kavramsal hedeftir. Kesikli oklar planlanan bağlantılar�
 
 ```mermaid
 flowchart TD
-    P["ETL Pipeline"] -.-> E["Mevcut Extract"]
-    E -.-> T["Transform: temizlik, normalizasyon, eşleştirme, doğrulama"]
-    T -.-> L["Load: PyMongo"]
-    L -.-> D[("MongoDB")]
+    P["etl.pipeline"] --> E["TMDb, Wikidata ve yerel IMDb"]
+    E --> T["Kimlik eşleştirme, ilişkiler ve doğrulama"]
+    T --> L["İzinli alanlar ve PyMongo"]
+    L --> D[("Yerel cinenexus")]
     D -.-> A["Veri analitiği"]
     D -.-> B["FastAPI"]
     A -.-> B
@@ -50,7 +50,7 @@ flowchart TD
     B -.-> F["React arayüzü"]
 ```
 
-etl/transform altında validation ve calculations dosyaları iskelettir. etl/load içindeki mongodb_connection.py ve mongodb_loader.py ile etl/pipeline.py henüz işlevsel akış sunmuyor. MongoDB Compass kullanıcıyla yapılacak inceleme aracıdır. backend ve frontend içinde çalışan uygulama doğrulanmadı. FastAPI veri sunumu, React keşif arayüzü, kullanıcı yönetimi hesap ve tercih işlemleri için planlanıyor. Analitik, öneriler ve yapay zekâ için veri izinleri, yöntemler ve değerlendirme ölçütleri ayrıca ele alınacak. [Veri sözlüğü](data_dictionary.md) ve [eşleştirme taslağı](data_mapping.md) uygulama öncesi referanslardır.
+etl/transform/validation.py 4.10 denetimlerini gerçekleştirir. etl.pipeline sınırlı film uyarlaması profiliyle [yerel yüklemeyi](mongodb_load.md) çalıştırır. Kullanıcı yerel veritabanını MongoDB Compass ile oluşturdu. backend ve frontend içinde çalışan uygulama doğrulanmadı. FastAPI veri sunumu, React keşif arayüzü, kullanıcı yönetimi hesap ve tercih işlemleri için planlanıyor. Analitik, öneriler ve yapay zekâ için veri izinleri, yöntemler ve değerlendirme ölçütleri ayrıca ele alınacak. [Veri sözlüğü](data_dictionary.md) ve [eşleştirme taslağı](data_mapping.md) uygulama öncesi referanslardır.
 
 ## 4.1 — Salt okunur inceleme
 
@@ -91,3 +91,15 @@ etl/transform/provider_matching.py birleşik filmlerden platform profilleri, zam
 ## 4.10 · 17 Aralık 2026
 
 validation.validate birleşik katalog ve dört isteğe bağlı ilişki grafiğini bellekte değerlendirir. validation_runner yerel film örnekleriyle çalışır ve yalnız toplu sonuçları yazar. [Kontroller](validation.md)
+
+## 5.2 · 17 Aralık 2026
+
+5.1'de yerel cinenexus.movies oluşturuldu ve boş olduğu doğrulandı. 5.2'de 4.5–4.10 çıktıları için 18 mantıksal koleksiyon belirlendi. 5.2 sırasında bağlantı ve yükleme yapılmadı. [Koleksiyon tasarımı](mongodb_collections.md)
+
+## 5.3 · 17 Aralık 2026
+
+etl/load/mongodb_schema.py içindeki validators() her çağrıda 18 bağımsız $jsonSchema tanımı üretir. İçe aktarma ve tanım üretimi sunucu bağlantısı gerektirmez. 5.5 sırasında 18 tanım sunucuya uygulandı. [18 koleksiyonun şeması](mongodb_schema.md)
+
+## 5.4–5.8 · 17 Aralık 2026
+
+[Komutlar ve veri akışı](mongodb_load.md) · Bağlantı ömrünü mongodb_connection, kurulum ve indeksleri mongodb_setup ile mongodb_indexes yönetir. catalogue mevcut kaynak ve dönüşüm modüllerini bir araya getirir. projection yalnızca doğrulanmış Wikidata alanlarını seçer. mongodb_loader yazmadan önce toplu kontrol yapar. mongodb_audit koleksiyonların tamamındaki referansları denetler. Çevrimiçi sorgular ve MongoDB yazımı ayrı seçeneklerdir.
