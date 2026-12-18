@@ -69,7 +69,7 @@ Dahili referanslar ObjectId, kaynak kimlikleri kendi tipleriyle tutulur. En az b
 
 ## 5.4–5.8 · 17 Aralık 2026
 
-Yerel hedefle sınırlı, varsayılan olarak yazmayan komut satırı akışı seçildi. Kimlik eşleştirmesi ve TR erişim gözlemleri geçici olarak işlenir. Kalıcı içerik yalnız Wikidata alanlarından üretilir. Kitap uyarlaması ve albüm kanıtı olmayan film bu profile uygun değildir. Tek sunucuda tüm işlem için işlem bütünlüğü varsayılmaz. Benzersiz anahtarlar, sürüm denetimi ve tekrar çalıştırma kullanılır. [Gerekçe ve sınırlar](mongodb_load.md)
+Yerel hedefle sınırlı, varsayılan olarak yazmayan komut satırı akışı seçildi. Kimlik eşleştirmesi ve TR erişim gözlemleri geçici olarak işlenir. 18 Aralık 2026 güncellemesiyle canlı profil Wikidata alanlarıyla sınırlı kalırken, kişisel yerel toplu profil resmî IMDb veri dosyalarını da kullanır. Kitap uyarlaması ve albüm isteğe bağlıdır. Bağlantı varsa kanıt gerekir. Kişiler IMDb veya TMDb kimliğiyle kabul edilir. Tek sunucuda tüm işlem için işlem bütünlüğü varsayılmaz. Benzersiz anahtarlar, sürüm denetimi ve tekrar çalıştırma kullanılır. [Gerekçe ve sınırlar](mongodb_load.md)
 
 ## 6 · 17 Aralık 2026
 

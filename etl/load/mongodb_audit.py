@@ -19,19 +19,15 @@ def audit(db: Database) -> dict:
             continue
         invalid += collection.count_documents({"$nor": [rule]})
         for field in rule["$jsonSchema"]["properties"].keys() & REFERENCES.keys():
-            result = collection.aggregate([
-                {"$match": {field: {"$exists": True}}},
-                {"$project": {field: 1}},
-                {"$unwind": "$" + field},
-                {"$lookup": {"from": REFERENCES[field], "localField": field,
-                             "foreignField": "_id", "as": "target"}},
-                {"$group": {"_id": None, "total": {"$sum": 1},
-                            "missing": {"$sum": {"$cond": [
-                                {"$eq": [{"$size": "$target"}, 1]}, 0, 1]}}}},
-            ])
-            for group in result:
-                references += group["total"]
-                orphans += group["missing"]
+            # Read only reference columns. A hash set avoids one server-side
+            # lookup per credit and still counts every missing endpoint.
+            target = db[REFERENCES[field]]
+            ids = {row["_id"] for row in target.find({}, {"_id": 1}).batch_size(5000)}
+            rows = collection.find({field: {"$exists": True}}, {field: 1, "_id": 0})
+            for row in rows.batch_size(5000):
+                values = row[field] if isinstance(row[field], list) else [row[field]]
+                references += len(values)
+                orphans += sum(key not in ids for key in values)
     if invalid or orphans:
         raise LoadError(f"Catalogue audit: invalid={invalid}, orphan={orphans}")
     return dict(collections=len(counts), documents=counts, references=references,

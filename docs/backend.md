@@ -37,7 +37,7 @@ Toplam 23 GET işlemi bulunur. `/health` çalışan uygulamayı, `/ready` MongoD
 | `/analytics/years`, `/analytics/genres` | Vizyon yılı ve tür dağılımları ile eksik alan sayıları |
 | `/analytics/ratings` | IMDb ve TMDb için ayrı ayrı puanlı ve eksik film sayısı, film başına eşit ağırlıklı ortalama |
 
-Detaylarda `id` 24 karakterlik MongoDB ObjectId metnidir. Varsa Wikidata kimliği de kullanılabilir. Film ve kişi detayları ayrıca sayısal TMDb kimliğini ve ilgili IMDb biçimini kabul eder. Örnek film için `438631`, `tt1160419` ve `Q60834962` aynı kaydı getirir. Oyuncu ve yönetmen gibi görevler film bağlantılarından belirlenir. Bir kişinin birden fazla karakteri varsa detayda her biri ayrı görünür. Bir detayda her ilişki grubu en fazla 100 kayıt içerir. Herhangi bir grupta daha fazla kayıt varsa `truncated` değeri `true` olur.
+Detaylarda `id` 24 karakterlik MongoDB ObjectId metnidir. Varsa Wikidata kimliği de kullanılabilir. Film ve kişi detayları ayrıca sayısal TMDb kimliğini ve ilgili IMDb biçimini kabul eder. Örnek film için `438631`, `tt1160419` ve `Q60834962` aynı kaydı getirir. Oyuncu ve yönetmen gibi görevler film bağlantılarından belirlenir. IMDb kaynağındaki birden çok karakter aynı oyunculuk satırında birlikte görünür. Bir detayda her ilişki grubu en fazla 100 kayıt içerir. Herhangi bir grupta daha fazla kayıt varsa `truncated` değeri `true` olur.
 
 ## Arama, filtreler ve sayfalama
 
@@ -59,7 +59,7 @@ Detaylarda `id` 24 karakterlik MongoDB ObjectId metnidir. Varsa Wikidata kimliğ
 
 Hata gövdesi `code`, `message` ve `fields` alanlarından oluşur. Kayıt veya yol bulunamazsa 404, yöntem desteklenmiyorsa 405, kimlik biçimi ya da filtre geçersizse 422, katalog yanıtı oluşturulamazsa 500 döner. Çalışırken MongoDB bağlantısı kesilirse 503 ile `Retry-After` başlığında 5 saniye bildirilir.
 
-Katalog işlemleri salt okunur. [Üyelik API’si](membership.md) ayrı bir uygulama olarak aynı sunucuda çalışır. Dış yayın kapsam dışıdır. Üç filmlik örnekte oyuncu ve albüm baskısı yoktur. Vizyon yılı, tür ve puan eksikleri analizlere yansır. Yerel katalog büyüdüğünde arama ve yüksek sayfa numaralarının maliyeti yeniden ölçülmelidir.
+Katalog işlemleri salt okunur. [Üyelik API’si](membership.md) ayrı bir uygulama olarak aynı sunucuda çalışır. Dış yayın kapsam dışıdır. 18 Aralık 2026 itibarıyla 25.000 film ve 102.521 oyuncu var. Filmler imdb_vote_count ile sıralanabilir. featured sıralaması görseli bulunan üç filmi öne alır. Kişi kaynak kimliklerinden tmdb_id eksik olabilir.
 
 ## Testleri tekrarlama
 

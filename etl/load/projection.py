@@ -65,10 +65,12 @@ class Plan:
                 raise LoadError("Multiple stored identities.")
             if matches:
                 previous = matches[0]
-                if (previous.get("sources") != ["wikidata"]
+                if (not previous.get("sources") or "wikidata" not in previous["sources"]
+                        or not set(previous["sources"]) <= {"imdb", "wikidata"}
                         or any(previous.get(k) != v for k, v in key.items())
                         or any(k in previous and previous[k] != fields[k] for k in aliases)):
                     raise LoadError("Stored identity or provenance conflict.")
+                doc["sources"] = previous["sources"]
         oid = previous["_id"] if previous else ObjectId()
         doc["_id"] = oid
         self.rows[identity] = doc, previous, key

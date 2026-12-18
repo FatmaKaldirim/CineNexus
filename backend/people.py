@@ -6,22 +6,27 @@ from fastapi import APIRouter, HTTPException, Query
 
 from backend.listing import Page, listing
 from backend.models import FilmCredit, Movie, Person, PersonDetail, Profile
-from backend.queries import NameParams
-from backend.storage import DB, one, related, resolve
+from backend.queries import NameParams, match_text
+from backend.storage import DB, TIMEOUT, one, related, resolve
 
 router = APIRouter(tags=["Kişiler"])
 
 
-def role_stages(role: str) -> list[dict]:
-    """Group before joining so a performer with two roles appears once."""
-    return [
-        {"$match": {"role": role}},
-        {"$group": {"_id": "$person_id"}},
-        {"$lookup": {"from": "people", "localField": "_id",
-                     "foreignField": "_id", "as": "profile"}},
-        {"$unwind": "$profile"},
-        {"$replaceRoot": {"newRoot": "$profile"}},
-    ]
+def _by_role(db: DB, params: NameParams, role: str) -> Page[Person]:
+    """Search names first, or read unique IDs from the covering credit index."""
+    if params.q:
+        stages = [
+            {"$match": match_text("people", params.q)},
+            {"$lookup": {"from": "movie_credits", "localField": "_id",
+                         "foreignField": "person_id", "as": "matched",
+                         "pipeline": [{"$match": {"role": role}}, {"$limit": 1},
+                                      {"$project": {"_id": 1}}]}},
+            {"$match": {"matched.0": {"$exists": True}}},
+        ]
+        return listing(db, "people", Person, params.model_copy(update={"q": None}),
+                       stages=stages)
+    ids = db["movie_credits"].distinct("person_id", {"role": role}, maxTimeMS=TIMEOUT)
+    return listing(db, "people", Person, params, where={"_id": {"$in": ids}})
 
 
 def _profile(db: DB, key: str, role: str | None) -> PersonDetail:
@@ -41,8 +46,7 @@ def _profile(db: DB, key: str, role: str | None) -> PersonDetail:
 
 @router.get("/actors", summary="Oyuncuları listele")
 def actors(db: DB, params: Annotated[NameParams, Query()]) -> Page[Person]:
-    return listing(db, "people", Person, params, stages=role_stages("cast"),
-                   source="movie_credits")
+    return _by_role(db, params, "cast")
 
 
 @router.get("/actors/{person_id}", summary="Oyuncunun profilini ve oyunculuklarını getir")
@@ -52,8 +56,7 @@ def actor(person_id: str, db: DB) -> PersonDetail:
 
 @router.get("/directors", summary="Yönetmenleri listele")
 def directors(db: DB, params: Annotated[NameParams, Query()]) -> Page[Person]:
-    return listing(db, "people", Person, params, stages=role_stages("director"),
-                   source="movie_credits")
+    return _by_role(db, params, "director")
 
 
 @router.get("/directors/{person_id}", summary="Yönetmenin profilini ve yönettiği filmleri getir")

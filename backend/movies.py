@@ -9,7 +9,7 @@ from backend.models import (
     Album, Artist, Book, Credit, FilmInfo, Movie, MovieDetail, MusicLink, Person, Recording,
 )
 from backend.queries import MovieParams
-from backend.storage import DB, one, related, resolve
+from backend.storage import DB, TIMEOUT, one, related, resolve
 
 router = APIRouter(prefix="/movies", tags=["Filmler"])
 
@@ -22,12 +22,9 @@ def movies(db: DB, params: Annotated[MovieParams, Query()]) -> Page[Movie]:
         if not selector:
             continue
         profile = one(db, "people", selector, Person)
-        stages.extend([
-            {"$lookup": {"from": "movie_credits", "localField": "_id", "foreignField": "movie_id",
-                         "pipeline": [{"$match": {"role": role, "person_id": profile["_id"]}},
-                                      {"$limit": 1}], "as": "_credit"}},
-            {"$match": {"_credit.0": {"$exists": True}}},
-        ])
+        ids = db["movie_credits"].distinct(
+            "movie_id", {"role": role, "person_id": profile["_id"]}, maxTimeMS=TIMEOUT)
+        stages.append({"$match": {"_id": {"$in": ids}}})
     return listing(db, "movies", Movie, params, stages=stages)
 
 

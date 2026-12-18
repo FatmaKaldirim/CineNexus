@@ -211,6 +211,7 @@ class BaseClient:
         auth: _Auth | None = None,
         timeout: _Timeout | None = None,
         retry: bool | None = None,
+        stream: bool = False,
     ) -> Response:
         """Send a request and return its 2xx response.
 
@@ -268,7 +269,7 @@ class BaseClient:
             timeout=request_timeout,
             allow_redirects=False,
             verify=True,
-            stream=False,
+            stream=stream,
         )
         route = safe_endpoint(endpoint)
         extra = {"source": self.source_name, "operation": "http"}

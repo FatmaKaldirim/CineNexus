@@ -60,7 +60,7 @@ class BookParams(ListParams):
 
 class MovieParams(ListParams):
     sort: Literal["title", "release_year", "runtime_minutes", "imdb_rating",
-                  "tmdb_rating"] = "title"
+                  "tmdb_rating", "imdb_vote_count", "featured"] = "title"
     year: int | None = Field(None, ge=1, le=9999)
     min_year: int | None = Field(None, ge=1, le=9999)
     max_year: int | None = Field(None, ge=1, le=9999)

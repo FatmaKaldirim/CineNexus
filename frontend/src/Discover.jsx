@@ -7,7 +7,7 @@ import { pageNumber, movieFilters, selection, yearError } from './catalogue.js'
 export default function Discover() {
   const { key } = useLocation()
   const [params, change] = useSearchParams()
-  const query = { ...selection(params, movieFilters), page: pageNumber(params), page_size: 12 }
+  const query = { sort: 'imdb_vote_count', order: 'desc', ...selection(params, movieFilters), page: pageNumber(params), page_size: 12 }
   return <div className="wrap screen">
     <h1>Filmleri keşfet</h1>
     <Filters key={key} query={query} change={change} />

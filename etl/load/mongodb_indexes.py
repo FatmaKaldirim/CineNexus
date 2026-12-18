@@ -31,9 +31,11 @@ def indexes() -> dict[str, list[IndexModel]]:
     return {
         "movies": [*_aliases("tmdb_id", "imdb_id", "wikidata_id"),
                    _index("title"), _index("-release_year title")],
-        "people": [_unique("tmdb_id"), *_aliases("imdb_id", "wikidata_id"), _index("name")],
+        "people": [IndexModel([("tmdb_id", 1)], name="uq_tmdb_id_present", unique=True,
+                              partialFilterExpression={"tmdb_id": {"$exists": True}}),
+                   *_aliases("imdb_id", "wikidata_id"), _index("name")],
         "movie_credits": [_unique("relationship_id"), _index("movie_id role cast_order"),
-                          _index("person_id movie_id")],
+                          _index("person_id movie_id"), _index("role person_id movie_id")],
         "books": [*_aliases("wikidata_id", "open_library_id"), _index("title")],
         "book_editions": [_unique("open_library_edition_id"), _index("book_id"), _index("isbn13")],
         "authors": [*_aliases("wikidata_id", "open_library_id"), _index("name")],
@@ -68,12 +70,20 @@ def _same(actual: dict, desired: dict) -> bool:
 
 
 def check_indexes(db: Database, *, install: bool = False) -> dict:
-    """Refuse incompatible definitions. Never drop or replace an existing index."""
+    """Only migrate the known mandatory TMDb key after its successor exists."""
     check_schemas(db)
     count = unique = 0
     pending = {}
+    migrate = False
     for name, models in indexes().items():
         current = db[name].index_information()
+        if name == "people" and "uq_tmdb_id" in current:
+            old = current["uq_tmdb_id"]
+            if not install or not _same(dict(old, key=dict(old["key"])),
+                                         _unique("tmdb_id").document):
+                raise LoadError("Unexpected people index or migration required.")
+            current = {k: v for k, v in current.items() if k != "uq_tmdb_id"}
+            migrate = True
         for model in models:
             spec = model.document
             count += 1
@@ -90,6 +100,13 @@ def check_indexes(db: Database, *, install: bool = False) -> dict:
         raise LoadError("Required indexes missing.")
     for name, models in pending.items():
         db[name].create_indexes(models)
-    if pending:
+    if migrate:
+        found = {index["name"]: index for index in db["people"].list_indexes()}
+        replacement = indexes()["people"][0].document
+        if (not _same(found[replacement["name"]], replacement)
+                or not _same(found["uq_tmdb_id"], _unique("tmdb_id").document)):
+            raise LoadError("Concurrent index change.")
+        db["people"].drop_index("uq_tmdb_id")
+    if pending or migrate:
         return check_indexes(db)
     return dict(managed=count, unique=unique)

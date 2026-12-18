@@ -6,6 +6,15 @@ from etl.load.mongodb_schema import validators
 from etl.utils.exceptions import LoadError
 
 
+def _legacy_people() -> dict:
+    """The one previous project schema that can safely be widened in place."""
+    rule = validators()["people"]
+    schema = rule["$jsonSchema"]
+    del schema["anyOf"]
+    schema["required"].append("tmdb_id")
+    return rule
+
+
 def check_schemas(db: Database, *, install: bool = False) -> int:
     """Check every existing collection before making any additive changes."""
     rules = validators()
@@ -24,6 +33,9 @@ def check_schemas(db: Database, *, install: bool = False) -> int:
         if not opts.get("validator"):
             if db[name].find_one({}, {"_id": 1}) is not None:
                 raise LoadError(f"Unmanaged nonempty collection: {name}")
+            pending.append((name, "collMod"))
+        elif (install and name == "people" and opts["validator"] == _legacy_people()
+              and db[name].find_one({"$nor": [rule]}, {"_id": 1}) is None):
             pending.append((name, "collMod"))
         elif opts["validator"] != rule:
             raise LoadError(f"Validator conflict: {name}")

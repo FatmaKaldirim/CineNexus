@@ -135,6 +135,7 @@ def match_soundtracks(graph, entities, *, releases=(), recordings=(), spotify=()
     start = perf_counter()
     stamp = datetime.now(UTC).isoformat()
     films = graph["films"]
+    no_album = []
     albums, versions, tracks, artists = {}, {}, {}, {}
     composers, relations, membership, used, review = {}, {}, {}, {}, []
     for edge in graph["relationships"]:
@@ -163,6 +164,7 @@ def match_soundtracks(graph, entities, *, releases=(), recordings=(), spotify=()
                 c["evidence"].append("P86")
                 c["film_qid"] = fq
         if not values(entities[fq], "P406"):
+            no_album.append(mid)
             review.append(("unmatched", mid))
         for key in values(entities[fq], "P406"):
             if not valid(qid,key):
@@ -304,7 +306,7 @@ def match_soundtracks(graph, entities, *, releases=(), recordings=(), spotify=()
                        for x in (relations,composers,membership,used,refs)),
         seconds=round(perf_counter()-start,6))
     return deepcopy(dict(albums=albums,releases=versions,recordings=tracks,artists=artists,
-        composers=list(composers.values()),soundtracks=list(relations.values()),usage=list(used.values()),
+        no_album=no_album, composers=list(composers.values()),soundtracks=list(relations.values()),usage=list(used.values()),
         membership=list(membership.values()),spotify=list(refs.values()),review=review,report=report))
 
 

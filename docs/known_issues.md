@@ -63,27 +63,22 @@ GG kodu 10 filmde desteklenen bölge diziniyle çelişti. Bir geçersiz bölge g
 
 Yerel IMDb örneğindeki 10 film temizdi. Gerçek kişi, kitap, müzik ve platform grafikleriyle birlikte aktarım uygunluğu doğrulanmadı. Sonuç partial. [Kontroller](validation.md)
 
-## 5.2 · 17 Aralık 2026
+## 5 — Katalog · 18 Aralık 2026
 
-18 koleksiyon düzeyindeki tasarım sentetik kayıtlarla sınandı. Gerçek birleşik örnek hâlâ partial. İzin durumu belirsiz veriler, özellikle teklif geçmişi için kalıcı saklama yetkisi varsayılmadı. MongoDB performansı ve yazma davranışı sınanmadı. [Koleksiyon tasarımı](mongodb_collections.md)
+[Yerel yükleme](mongodb_load.md) üç film sınırını ve zorunlu kitap ve albüm koşulunu kaldırdı. Kaynakların her birinde ayrı kullanım sınırları geçerlidir. IMDb içeriği kişisel, ticari olmayan yerel kullanım içindir. Yayımlama ve paylaşma bu çalışmanın kapsamı dışındadır.
 
-## 5.3 · 17 Aralık 2026
+- 25.000 filmden 686'sında doğrulanmış başrol oyuncusu ve birinde yönetmen kaydı bulunmadı. IMDb Principals tam kadro sağlamaz. 6.806 tekrarlanan görev satırı birleştirildi, bir kişi adı çözülemedi. 18 filmin süresi ve 15 filmin türü eksik. Vizyon yılı, puan ve oy sayısı tüm seçili filmlerde var.
+- Kaynak çakışması olan 40 IMDb kimliği için yeni Wikidata bağlantısı kurulmadı. Uyarlamalar İngilizce etiketi bulunan edebî eserlerle sınırlıdır. Haricî eser, baskı, ses kaydı veya platform bağlantısı uydurulmadı. Eser baskıları, albüm baskıları, parçalar, kayıtlar ve üç platform koleksiyonu bu yüklemede boş kaldı.
+- İlk arşivlerle yeni indirilen dosyaların tarihleri farklı. Yeniden çalıştırma otomatik silme yapmaz. Tek düğümde kesinti sırasında bir partinin bir kısmı yazılabilir. Başarılı partilerden sonraki devam ve tam tekrar denendi.
+- İlk tam denetimde 30 saniyelik soket süresi aşıldı. Kimlik kümeleriyle çalışan denetim 549.744 referansı doğruladı. Bellek ihtiyacı hedef kimlik sayısıyla artar.
 
-Çevrimdışı testler BSON dönüşümünü ve kullanılan şema anahtarlarını sınadı. 5.3 sırasında sunucu kurulumu yapılmadı. Yerel doğrulama 5.5 ve 5.8 kayıtlarında yer alır. Referans hedeflerinin varlığı, kaynak izinleri ve gerçek örneklemin partial durumu açık. 5.3 sırasında uygulama bağlantısı ve yazımı yapılmadı. [18 koleksiyonun şeması](mongodb_schema.md)
+## 6 — Katalog API'si · 18 Aralık 2026
 
-## 5.4–5.8 · 17 Aralık 2026
+Oyuncu ve yönetmen listeleri, film ve kişi detayı, arama, filtreler ve analizler yerel katalogla denendi. Büyük listelerde kesin toplamlar için maliyet sürüyor. 102.521 oyuncunun ilk sayfası yerel ölçümde 3,39 saniye, bir oyuncunun adla aranması 0,54 saniye sürdü. Her ilişki grubu detayda en fazla 100 kayıt gösterir. Fazlası varsa truncated işaretlenir.
 
-[Üç uyarlama için gerçek kontrol](mongodb_load.md) ready sonucunu verdi. Doğrulayıcılar ve indeksler yerel sunucuda etkin. Bu sonuç farklı film gruplarının veya 4.10 arşiv örneğinin eksik ilişkilerini gidermez. Yedi koleksiyon bu kapsamda boştur. Ek alanlar için kaynak izinleri ve bağımsız doğrulama hâlâ gereklidir. Tek düğümde yarıda kalan yazmalar işlem bazında geri alınmaz. Kontrol ve aynı seçimle yeniden çalışma desteklenir. Otomatik silme yoktur. En fazla üç film için sınanan süre büyük katalog performansını göstermez.
+## 7 — Katalog arayüzü · 18 Aralık 2026
 
-## 6 · 17 Aralık 2026
-
-[Yerel API](backend.md) üç film ve üç yönetmenle doğrulandı. Oyuncu, albüm baskısı, vizyon yılı, tür ve puan verileri bu örnekte yok. Oyuncu ve parça detayları ile dolu analiz örnekleri sentetik testlerle doğrulandı. Boş listeler, eksik sayıları ve ortalama için null beklenir. Postman kontrolleri ve isteğe bağlı yerel testler Aşama 5 örneklerine bağlıdır.
-
-Arama birden fazla koleksiyonu tarayabilir. Kesin toplam, yüksek sayfa numaraları ve toplu sıralama için büyük katalog performansı ölçülmedi. Detaylardaki her ilişki grubu ilk 100 kayıtla sınırlıdır. Fazlası varsa truncated alanı işaretlenir. Kimlik doğrulama ve dış yayın bu aşamaya dahil değildir. Swagger UI ve ReDoc'un varsayılan tarayıcı dosyaları internet bağlantısı gerektirebilir.
-
-## 7 · 17 Aralık 2026
-
-[Arayüz](frontend.md) yerel üç filmle sınandı. Oyuncu ve parça kayıtları bu katalogda boş olduğundan dolu oyuncu ve baskı ekranları sentetik verilerle test edildi. Kişi seçicileri her görevde ilk 100 kayıtla, ana sayfa tanıtımı ilk 12 kayıt arasından üç filmle sınırlıdır. Eksik film yılı, tür veya puan üzerinden yapılan filtreler gerçek katalogda boş dönebilir. Müzik bölümü katalog bilgisi içerir, ses oynatma hizmeti yoktur.
+Kişi filtreleri adla daraltılabilir. Filmlerin büyük bölümünde Türkçe ad, dil, ülke, TMDb puanı veya görsel yok. IMDb puanı ve oy sayısı kullanılır. Albümler katalog kaydıdır, ses oynatma yoktur.
 
 Chrome testleri 320–1.440 piksel genişliklerini kapsar. Fiziksel telefon veya başka tarayıcı motorlarında doğrulama yapılmadı. Dört temsili yerel görsel ve üç kısa tanıtım yazısı mevcut örneklerle sınırlı. Yeni filmler kendi başlıklarıyla gösterilir. Yerel geliştirme ve önizleme doğrulandı. Dış yayına geçilmedi.
 

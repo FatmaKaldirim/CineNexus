@@ -38,7 +38,7 @@ print(result["report"])
 | Durum | Anlam |
 |---|---|
 | blocked | Kritik yapı sorunu, satır hatası ya da çalıştırıcıda eksik veya dışlanan film |
-| partial | Hata bulunmasa da en az bir ilişki grubu eksik veya film bağlantısı yok |
+| partial | Zorunlu kişi veya platform grafiği eksik. 18 Aralık 2026 itibarıyla kitap ve müzik isteğe bağlıdır. Gönderilen ilişkilerin kanıtı yine denetlenir. Toplu IMDb profili platform grafiği gerektirmez. |
 | review | Kapsam mevcut, değerlendirilmesi gereken uyarı var |
 | ready | Verilen örnek tüm bu kuralları geçti |
 

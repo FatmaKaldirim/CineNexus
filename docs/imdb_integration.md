@@ -1,5 +1,7 @@
 # CineNexus IMDb entegrasyonu
 
+18 Aralık 2026 · [Beş arşivli kişisel yerel katalog, izinler ve komutlar](mongodb_load.md). Aşağıdaki iki dosyalı okuyucu ayrı olarak kullanılabilir.
+
 IMDb, CineNexus için yapım bilgileri, kaynak kimlikleri, kullanıcı puanları ve oy sayıları sağlar. Bu aşama yalnızca yerel IMDb Basics ve Ratings arşivlerinin okunmasını ve `tconst` üzerinden birleştirilmesini kapsar. TMDb eşleştirmesi, ortak veri modeli, MongoDB yükleme ve öneri özellikleri sonraki aşamalara aittir.
 
 ## Kaynak dosyalar ve şema

@@ -1,20 +1,36 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { SlidersHorizontal } from 'lucide-react'
 import { Resource } from './Resource.jsx'
 import { SearchField } from './Search.jsx'
 import { movieFilters, selection, yearError } from './catalogue.js'
 
 function PersonPicker({ label, path, name, value }) {
-  return <Resource path={path} params={{ page_size: 100 }}>
-    {data => <label>{label}
-      <select name={name} className="field" defaultValue={value} disabled={!data.total && !value}>
-        <option value="">{data.total ? 'Tümü' : 'Kayıt yok'}</option>
-        {value && !data.items.some(p => p.id === value) && <option value={value}>Seçili kişi</option>}
-        {data.items.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-      </select>
-      {data.has_next && <small>İlk 100 kişi gösteriliyor.</small>}
-    </label>}
-  </Resource>
+  const [text, setText] = useState('')
+  const [term, setTerm] = useState('')
+  const [selected, setSelected] = useState(value || '')
+  useEffect(() => {
+    const timer = setTimeout(() => setTerm(text.trim()), 350)
+    return () => clearTimeout(timer)
+  }, [text])
+  return <div>
+    <label>{label} ara
+      <input className="field" type="search" maxLength={80} placeholder="Adını yaz…"
+        value={text} onChange={e => { setText(e.target.value); setSelected('') }} />
+    </label>
+    <input type="hidden" name={name} value={selected} />
+    <Resource path={path} params={{ page_size: 100, q: term || undefined }}>
+      {data => <div>
+        <select aria-label={label} className="field" value={selected}
+          onChange={e => setSelected(e.target.value)} disabled={!data.total && !selected}>
+          <option value="">{data.total ? 'Tümü' : 'Kayıt yok'}</option>
+          {selected && !data.items.some(p => p.id === selected) &&
+            <option value={selected}>Seçili kişi</option>}
+          {data.items.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </select>
+        {data.has_next && <small>İlk 100 sonuç gösteriliyor. Adla daraltabilirsin.</small>}
+      </div>}
+    </Resource>
+  </div>
 }
 
 export default function Filters({ query, change }) {
@@ -28,14 +44,13 @@ export default function Filters({ query, change }) {
     const issue = yearError(next)
     setError(issue)
     if (issue) return
-    if (next.order === 'asc') delete next.order
-    if (next.sort === 'title') delete next.sort
     change(next)
   }
   return <form onSubmit={submit} className="filters mt-8">
     <div className="filter-bar">
       <SearchField label="Film adı" placeholder="Film adı ara…" value={query.q} />
       <select aria-label="Sıralama ölçütü" className="field" name="sort" defaultValue={query.sort}>
+        <option value="imdb_vote_count">IMDb oy sayısı</option>
         <option value="title">Film adı</option>
         <option value="release_year">Vizyon yılı</option>
         <option value="runtime_minutes">Süre</option>

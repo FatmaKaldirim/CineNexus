@@ -1,9 +1,27 @@
-# Aşama 5 — Gerçek katalog için yeniden açıldı
+# Aşama 5 — Gerçek katalog tamamlandı
 
 18 Aralık 2026 · [Görev kaydı](current_task.md) · Yerel veri yüklemesi onaylandı.
 
 - [x] 5.1 Yerel cinenexus mevcut. Başlangıçta üç film, üç yönetmen ve sıfır oyuncu var.
 - [x] 5.2 18 koleksiyon, 50 yönetilen indeks ve 30 referans başlangıç denetiminden geçti. Oyuncu ve yönetmen aynı kişi koleksiyonunda ayrı görev bağlantılarına sahip.
+- [x] 5.3 Kişi için IMDb veya TMDb kimliği yeterli. Kitap ve albüm yokluğu kabul ediliyor. Geçersiz ilişki ve kimlik kontrolleri sürüyor. Şema, eski yükleyici ve dönüşüm testlerinde 145 geçti.
+- [x] 5.4 18 bağlantı, şema kurulum ve indeks testi geçti. PyMongo yerel denetiminde 18 koleksiyon, 51 indeks, 0 bozuk belge ve 0 kopuk referans görüldü. Eski TMDb indeksi yeni kısmi indeks doğrulandıktan sonra değiştirildi.
+- [x] 5.5 100, 1.000 ve 25.000 film yüklendi. Son denetimdeki zaman aşımı, tüm referansları kimlik kümeleriyle karşılaştırarak giderildi. 549.744 referansta kopuk bağlantı ve şemaya uymayan belge yok. 102.521 oyuncu, 11.593 yönetmen, 2.467 edebî eser ve 2.856 albüm var. 19.976 filmde ne eser ne albüm bağlantısı var.
+- [x] 5.6 51 indeksin 32'si benzersiz. 25.000 film, 112.429 kişi, 2.467 eser, 2.856 albüm ve 266.595 görev kimliğinde tekrar yok. Film–kişi–görev bazında da mükerrer kayıt yok.
+- [x] 5.7 25.000 filmin tamamı tekrar işlendi. Katalogda ekleme ve güncelleme olmadı. Ardından --resume 100 partiye ait 25.000 filmi atladı. İki denetimde de 549.744 referans geçerliydi.
+- [x] 5.8 --fetch-imdb, --refresh-links ve --bulk komutları eklendi. 258 odaklı test ve tam pakette 1.629 test geçti, 0 başarısız, 12 atlandı. Ayrı çalıştırılan IMDb arşiv testi, MongoDB testi ve üç backend testi geçti. Altı canlı kaynak testi ile geçici hesap testi çalıştırılmadı. 10 Node, 10 çevrimdışı ve 9 gerçek katalog tarayıcı testi geçti. Vite derlemesi, compileall, pip check, git diff --check ve 94 ortam adı kontrolü geçti.
+
+### 18 Aralık 2026 sonuç notu
+
+[Komutlar ve kaynak izinleri](mongodb_load.md) · [Bilinen sınırlar](known_issues.md)
+
+[IMDb arşiv seçici](../etl/extract/imdb_catalogue.py), [eksik arşivleri alma](../etl/extract/imdb_archives.py), [Wikidata bağlantıları](../etl/extract/catalogue_links.py), [parti yükleyici](../etl/load/bulk.py) ve [çevrimdışı testler](../tests/test_bulk_catalogue.py) eklendi. ETL komutları, kişi doğrulayıcısı, indeksler, denetim, isteğe bağlı grafikler, kişi ve film API sorguları, film kartları ve arama filtreleri güncellendi.
+
+Önceki üç filmin kimlikleri korundu. Üyelik verileri yükleme kapsamına alınmadı. IMDb dosya indirme komutunun mevcut arşivlerle ağ çağrısı yapmadığı doğrulandı. Büyük arşivler ilk edinimde resmî kaynaktan indirildi. İndirme sırasında yarım dosya ve hatalı boyut denetimleri sentetik veride sınandı. İlk WDQS sorgularındaki 502 yanıtları sonrasında sıralamasız sınırlı sorgularla bağlantılar alındı. Ayrı canlı entegrasyon testleri çalıştırılmadı.
+
+İlk oyuncu listesi sorgusu zaman aşımına uğradı. İsim ön filtresi ve indeksli kişi seçimiyle doğrulandı. Eski üç film ve boş oyuncu listesi beklentileri gerçek katalogla değiştirildi. Chrome etkileşimlerindeki zaman aşımları sonrasında yerel testlerin süreleri ayarlandı. Son dokuz tarayıcı akışında film, oyuncu, yönetmen, kitap, müzik, mobil görünüm ve sayfalama kontrol edildi. Doğrudan geliştirme sunucusunda 25.000 film ve ilk sayfada 12 kart görüldü.
+
+Bu dönüş 5. aşama ile sınırlı kaldı. 6–8 kayıtları korunuyor. 9. aşama başlatılmadı.
 
 # Önceki aşama 8 — Kullanıcı üyelik sistemi
 

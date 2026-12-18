@@ -137,8 +137,9 @@ class WikidataClient(BaseClient):
         return response
 
     def _select(self, columns: str, body: str, required: tuple[str, ...],
-                cap: int, order: str = "?item") -> dict:
-        query = f"SELECT {columns} WHERE {{ {body} }} ORDER BY {order} LIMIT {cap + 1}"
+                cap: int, order: str | None = "?item") -> dict:
+        sort = f" ORDER BY {order}" if order else ""
+        query = f"SELECT {columns} WHERE {{ {body} }}{sort} LIMIT {cap + 1}"
         if (self.base_url != "https://query.wikidata.org/sparql" or self.session.params
                 or len(query) > 4000):
             raise ConfigurationError("Invalid WDQS request.")
@@ -148,7 +149,8 @@ class WikidataClient(BaseClient):
                 self.stopped = self.stopped or "budget"
                 raise APIError(error_code=self.stopped)
             try:
-                response = super().request("GET", "", params={"query": query, "format": "json"})
+                response = super().request("GET", "", params={"query": query, "format": "json"},
+                                           timeout=65 if order is None else self.timeout)
                 result = _parse(self.parse_json(response), required, cap)
             except APIError as exc:
                 if exc.status_code == 502 or getattr(exc, "deferred", False):
@@ -216,3 +218,23 @@ class WikidataClient(BaseClient):
             ("item", "prop", "statement", "rank"), Config.WIKIDATA_MAX_RESULTS,
             "?item ?prop ?statement ?ref ?point ?country ?ordinal",
         )
+
+    def catalogue_links(self, group: str) -> dict:
+        """Fetch bounded, unsorted CC0 edges. Never interpolate a user query."""
+        columns = "?item ?tt ?target ?label"
+        if group == "albums":
+            body = "?item wdt:P406 ?target ."
+        elif group == "works":
+            body = "?item wdt:P144 ?target . ?target wdt:P31 wd:Q7725634 ."
+        else:
+            raise DataValidationError("Unknown relationship.")
+        body += ' ?item wdt:P345 ?tt . ?target rdfs:label ?label . FILTER(LANG(?label)="en")'
+        if group == "works":
+            columns += " ?author ?writer"
+            body += (' OPTIONAL { ?target wdt:P50 ?author . ?author rdfs:label ?writer .'
+                     ' FILTER(LANG(?writer)="en") }')
+        return self._select(columns, body, ("item", "tt", "target", "label"), 18000, None)
+
+    def person_identifiers(self, ids: list[str]) -> dict:
+        return self._select("?item ?tt", _items(ids) + " ?item wdt:P345 ?tt .",
+                            ("item", "tt"), len(ids) * 2)

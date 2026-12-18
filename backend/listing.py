@@ -48,7 +48,12 @@ def listing(db: Database, name: str, model: type[T], params: ListParams,
     if filters:
         pipeline.append({"$match": filters})
     key = params.sort
-    if key in ("imdb_rating", "tmdb_rating"):
+    if key == "featured" and name == "movies":
+        pipeline.append({"$set": {"_featured": {"$in": [
+            {"$ifNull": ["$tmdb_id", 0]}, [438631, 120, 238]]}}})
+        return paginate(db, name, model, params, pipeline,
+                        {"_featured": -1, "ratings.imdb_vote_count": -1, "_id": 1})
+    if key in ("imdb_rating", "tmdb_rating", "imdb_vote_count"):
         key = "ratings." + key
     order = {}
     if key not in ("title", "name"):

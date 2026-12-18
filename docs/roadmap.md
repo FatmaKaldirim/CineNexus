@@ -276,12 +276,14 @@ Uygulamalı eğitim kullanıcı kararıyla ertelendi. Kullanıcı açıkça uygu
 ## AŞAMA 5 – Veri tabanı – Load
 - [x] 5.1 — MongoDB içerisinde CineNexus veri tabanını oluştur.
 - [x] 5.2 — [Collection yapılarını tasarla.](mongodb_collections.md)
-- [ ] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
-- [ ] 5.4 — PyMongo ile bağlantıyı kur.
-- [ ] 5.5 — İşlenen verileri MongoDB'ye kaydet.
-- [ ] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
-- [ ] 5.7 — Veri güncelleme mekanizmasını geliştir.
-- [ ] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
+- [x] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
+- [x] 5.4 — PyMongo ile bağlantıyı kur.
+- [x] 5.5 — İşlenen verileri MongoDB'ye kaydet.
+- [x] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
+- [x] 5.7 — Veri güncelleme mekanizmasını geliştir.
+- [x] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
+
+18 Aralık 2026 · [Aşama 5 yeniden doğrulandı](progress.md). Kişisel yerel katalogda 25.000 film, 102.521 oyuncu ve 11.593 yönetmen var.
 
 ## AŞAMA 6 – Backend geliştirme
 - [x] 6.1 — FastAPI projesini oluştur.

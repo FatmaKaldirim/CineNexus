@@ -237,3 +237,9 @@ def test_ready_has_no_missing_sections_or_rejected_rows():
     assert not accepts("etl_logs", dict(row, missing_sections=["music"]))
     assert not accepts("etl_logs", dict(row, rejected=1))
     assert not accepts("etl_logs", dict(row, severity={"critical": 1}))
+def test_people_need_at_least_one_source_id():
+    person = example("people")
+    del person["tmdb_id"]
+    assert not accepts("people", person)
+    assert accepts("people", dict(person, imdb_id="nm0000012"))
+    assert not accepts("people", dict(person, imdb_id="nm42"))

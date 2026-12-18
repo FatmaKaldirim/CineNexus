@@ -13,7 +13,7 @@ from etl.utils.exceptions import DataValidationError, LoadError
 
 @pytest.mark.parametrize("args", [
     [], ["--write"], ["--check", "--write"], ["--setup", "--live"],
-    ["--live", "--limit", "4"], ["--live", "--movie", "1:Q1", "--movie", "2:Q1"],
+    ["--live", "--limit", "0"], ["--live", "--movie", "1:Q1", "--movie", "2:Q1"],
     ["--live", "--movie", "1:Q1", "--movie", "1:Q2"], ["--live", "--movie", "1:bad"],
     ["--live", "--w"],
 ])

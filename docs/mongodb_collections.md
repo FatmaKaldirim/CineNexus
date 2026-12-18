@@ -17,7 +17,7 @@ Ortadaki sütun dönüşüm sonucundaki anahtarı gösterir. Sağ sütun mantık
 | Koleksiyon | Dönüşüm çıktısı | Bir belgenin anlamı | Referans verdiği koleksiyonlar |
 |---|---|---|---|
 | movies | 4.5 movies | Birleşik film veya kimliği korunmuş tek kaynaklı film | — |
-| people | 4.6 people | TMDb kişi profili | — |
+| people | 4.6 people | IMDb veya TMDb kimliğine sahip kişi profili | — |
 | movie_credits | 4.6 relationships | Bir filmde bir kişinin tek rol veya görev kaydı | movies, people |
 | books | 4.7 works | Eser, ilk yayımlanma bilgisi ve doğrulanmış eser kimlikleri | — |
 | book_editions | 4.7 editions | Bir eserin belirli baskısı, varsa ISBN bu düzeyde | books |

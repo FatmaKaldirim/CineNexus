@@ -41,7 +41,7 @@ def create_app(*, db_provider: Callable[[], AbstractContextManager[Database]] = 
         version="1.0.0",
         description=(
             "Film, kişi, kitap ve müzik kataloğu. Yalnızca okuma işlemleri sunulur. "
-            "Yerel örneğin içerik kaynağı Wikidata'dır. [Üyelik API](/api/v1/auth/docs)"
+            "Yerel kişisel katalog IMDb ve Wikidata verileri içerir. [Üyelik API](/api/v1/auth/docs)"
         ),
         swagger_ui_parameters={"displayRequestDuration": True, "validatorUrl": None},
     )

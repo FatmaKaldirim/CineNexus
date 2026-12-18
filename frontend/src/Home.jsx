@@ -70,13 +70,13 @@ function Spotlight({ movies }) {
 
 export default function Home() {
   return (
-    <Resource path="movies" params={{ page_size: 12 }}>
+    <Resource path="movies" params={{ page_size: 6, sort: 'featured' }}>
       {({ items }) => items.length ? <>
         <Spotlight movies={highlights(items)} />
         <div className="wrap home-sections">
           <section>
             <Heading to="/filmler">Filmleri keşfet</Heading>
-            <MovieGrid movies={items.slice(0, 3)} />
+            <MovieGrid movies={items.length >= 6 ? items.slice(3, 6) : items.slice(0, 3)} />
           </section>
           <Adaptations />
           <Albums />

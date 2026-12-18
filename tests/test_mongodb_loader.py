@@ -233,3 +233,11 @@ def test_joint_batch_does_not_duplicate_shared_entities(db, sample):
     assert len(db["people"]) == len(db["books"]) == len(db["authors"]) == 1
     assert len(db["movies"]) == len(db["movie_book_relations"]) == 2
     assert len(db["movie_soundtrack_relations"]) == 4
+@pytest.mark.parametrize("missing", [("P144",), ("P406",), ("P144", "P406", "P86")])
+def test_absent_work_or_music_is_optional(sample, db, missing):
+    for prop in missing:
+        del sample.entities["Q1"]["claims"][prop]
+    assert loader.load(sample, db, write=True)["written"]
+    assert len(db["movies"]) == 1
+    assert len(db["books"]) == int("P144" not in missing)
+    assert len(db["soundtracks"]) == int("P406" not in missing)

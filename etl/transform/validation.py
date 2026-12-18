@@ -334,8 +334,8 @@ def validate(movies: Any, *, people: dict | None = None, books: dict | None = No
         if optional and isinstance(pending, list):
             pending = [r for r in pending if not (
                 isinstance(r, (tuple, list)) and r and r[0] == "unmatched"
-                and ((name == "books" and len(r) == 3)
-                     or (name == "music" and len(r) == 2))
+                and ((name == "books" and len(r) == 3 and isinstance(r[2], str))
+                     or (name == "music" and len(r) == 2 and r[1] in graph.get("no_album", [])))
                 and type(r[1]) is int
             )]
         if pending or graph.get("invalid_references") or graph.get("conflicts"):

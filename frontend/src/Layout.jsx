@@ -92,7 +92,7 @@ export default function Layout({ children }) {
       <main id="icerik" ref={main} tabIndex={-1}>{children}</main>
       <footer className="wrap flex flex-wrap justify-between items-center gap-5">
         <Brand />
-        <p className="text-sm text-muted">Katalog verileri · Wikidata</p>
+        <p className="text-sm text-muted">Katalog verileri · Wikidata<br />Information courtesy of IMDb (<a href="https://www.imdb.com">https://www.imdb.com</a>). Used with permission.</p>
       </footer>
     </>
   )

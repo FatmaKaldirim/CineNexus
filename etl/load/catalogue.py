@@ -19,8 +19,8 @@ from etl.utils.exceptions import DataValidationError
 from etl.utils.retry import RetryPolicy
 from etl.utils.wikidata_identifiers import from_uri, qid
 
-# Three adaptations with a dedicated album. Hints are never sufficient evidence.
-FILMS = (438631, 120, 238)
+# Optional live hints only. The archive loader does not use this list.
+FILMS = tuple(dict.fromkeys((438631, 120, 238, *SAMPLE)))
 
 
 @dataclass(repr=False)
@@ -41,7 +41,7 @@ def _entities(client: WikidataClient, films: list[str]) -> dict:
     entities = {}
     load_items(client, films, entities, ("P31", "P345", "P4947", "P144", "P57", "P86", "P406"))
     related = _targets(list(entities.values()), "P144", "P57", "P86", "P406")
-    if not related or len(related) > 32:
+    if not related or len(related) > max(32, 12 * len(films)):
         raise DataValidationError("Missing or excessive related entities.")
     load_items(client, related, entities, ("P31", "P50", "P4985", "P434", "P436"))
     works = _targets([entities[film] for film in films], "P144")
@@ -69,8 +69,9 @@ def film_labels(page: dict, films: list[str], entities: dict) -> None:
 def acquire(limit: int, attempts: dict[str, int], *,
             hints: dict[int, str] | None = None) -> Sample:
     """Query TMDb and WDQS sequentially with hard caps. Read local IMDb once."""
-    if type(limit) is not int or not 1 <= limit <= len(FILMS):
-        raise DataValidationError("Sample size must be between one and three.")
+    maximum = len(FILMS) if hints is None else Config.IMDB_MAX_LOOKUP_IDS
+    if type(limit) is not int or not 1 <= limit <= maximum:
+        raise DataValidationError("Invalid live selection size.")
     if hints is None:
         hints = {mid: SAMPLE[mid] for mid in FILMS[:limit]}
     if (len(hints) != limit or any(type(k) is not int or not 0 < k < 10**15 for k in hints)
@@ -91,7 +92,7 @@ def acquire(limit: int, attempts: dict[str, int], *,
                 films.append(dict(row, watch_providers=region))
         finally:
             attempts["tmdb"] = tmdb.http_attempts
-    cap = min(Config.WIKIDATA_MAX_HTTP_ATTEMPTS_PER_RUN, 9)
+    cap = min(Config.WIKIDATA_MAX_HTTP_ATTEMPTS_PER_RUN, max(9, 3 * limit))
     with WikidataClient(max_http_attempts=cap, retry_policy=retry) as wd:
         try:
             entities = _entities(wd, list(hints.values()))
@@ -143,6 +144,11 @@ def transform(sample: Sample) -> dict:
     graphs = dict(movies=movies, people=people, books=match_books(movies, sample.entities),
                   music=match_soundtracks(people, sample.entities),
                   platforms=match_providers(regional, regions=["TR"]))
+    # Missing claims are allowed. Invalid identifiers are not empty edges.
+    for entity in sample.entities.values():
+        for target in values(entity, "P406"):
+            if qid(target) not in sample.entities:
+                raise DataValidationError("Missing soundtrack entity.")
     checked = validate(**graphs)
     if not checked["report"]["ready"]:
         raise DataValidationError("Validation refused batch: " + checked["report"]["state"])

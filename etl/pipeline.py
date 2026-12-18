@@ -5,6 +5,10 @@ import json
 import re
 from time import monotonic
 
+from etl.config import Config
+from etl.extract.catalogue_links import refresh
+from etl.extract.imdb_archives import fetch_missing
+from etl.load.bulk import run
 from etl.load.catalogue import FILMS, acquire
 from etl.load.mongodb_audit import audit
 from etl.load.mongodb_connection import database
@@ -28,8 +32,12 @@ def _parser() -> argparse.ArgumentParser:
     action.add_argument("--setup", action="store_true", help="Install local validators and indexes")
     action.add_argument("--check", action="store_true", help="Audit local MongoDB without writing")
     action.add_argument("--live", action="store_true", help="Query TMDb, Wikidata and local IMDb")
+    action.add_argument("--bulk", action="store_true", help="Process the local IMDb archives")
+    action.add_argument("--fetch-imdb", action="store_true", help="Download missing IMDb files")
+    action.add_argument("--refresh-links", action="store_true", help="Fetch Wikidata links")
+    parser.add_argument("--resume", action="store_true", help="Skip committed batches")
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--limit", type=int, choices=range(1, len(FILMS) + 1))
+    selection.add_argument("--limit", type=int)
     selection.add_argument("--movie", type=_film, action="append", metavar="TMDB:QID")
     parser.add_argument("--write", action="store_true", help="Commit eligible data locally")
     return parser
@@ -39,12 +47,19 @@ def main(argv: list[str] | None = None) -> int:
     """Return nonzero on incomplete validation, setup or write. No raw errors."""
     parser = _parser()
     args = parser.parse_args(argv)
-    if not args.live and (args.write or args.movie or args.limit):
-        parser.error("--write, --limit and --movie require --live")
+    if not (args.live or args.bulk) and (args.write or args.limit is not None):
+        parser.error("--write and --limit require --live or --bulk")
+    if args.resume and not (args.bulk and args.write):
+        parser.error("--resume requires --bulk --write")
+    if args.movie and not args.live:
+        parser.error("--movie requires --live")
+    maximum = len(FILMS) if args.live else Config.IMDB_MAX_RESULT_LIMIT
+    if args.limit is not None and not 1 <= args.limit <= maximum:
+        parser.error("Invalid limit. Use --bulk for local archives.")
     hints = dict(args.movie) if args.movie else None
-    if hints and (len(args.movie) != len(hints) or len(hints) > len(FILMS)
+    if hints and (len(args.movie) != len(hints) or len(hints) > Config.IMDB_MAX_LOOKUP_IDS
                   or len(set(hints.values())) != len(hints)):
-        parser.error("Supply up to three distinct movie pairs.")
+        parser.error("Supply distinct movie pairs within the configured lookup budget.")
     start = monotonic()
     attempts = {"tmdb": 0, "wikidata": 0}
     stage = "setup" if args.setup else "check" if args.check else "extract"
@@ -53,6 +68,25 @@ def main(argv: list[str] | None = None) -> int:
             with database() as db:
                 result = dict(collections=check_schemas(db, install=True),
                               indexes=check_indexes(db, install=True))
+        elif args.fetch_imdb:
+            stage = "imdb"
+            result = fetch_missing(attempts)
+        elif args.refresh_links:
+            stage = "wikidata"
+            with database() as db:
+                ids = [r["wikidata_id"] for r in db.people.find(
+                    {"wikidata_id": {"$exists": True}}, {"wikidata_id": 1})]
+            refresh(ids, attempts)
+            result = dict(refreshed=True)
+        elif args.bulk:
+            stage = "bulk"
+            if args.write:
+                with database() as db:
+                    result = run(args.limit or 25000, db, resume=args.resume)
+                    stage = "verify"
+                    result["audit"] = audit(db)
+            else:
+                result = run(args.limit or 25000)
         elif args.check:
             with database() as db:
                 result = audit(db)
@@ -62,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
                 with database() as db:
                     check_indexes(db)
             stage = "extract"
-            sample = acquire(len(hints) if hints else args.limit or len(FILMS),
+            sample = acquire(len(hints) if hints else args.limit or 3,
                              attempts, hints=hints)
             stage = "transform_load"
             if args.write:
@@ -72,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
                     result["audit"] = audit(db)
             else:
                 result = load(sample)
-    except (CineNexusError, OSError, KeyError, ValueError, TypeError, RuntimeError) as exc:
+    except (CineNexusError, OSError, KeyError, ValueError, TypeError, RuntimeError, EOFError) as exc:
         get_logger(__name__).error("ETL failed stage=%s error=%s", stage, type(exc).__name__)
         output = dict(ok=False, stage=stage, error=type(exc).__name__, attempts=attempts)
         print(json.dumps(output))

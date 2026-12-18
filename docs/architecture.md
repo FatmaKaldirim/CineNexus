@@ -101,7 +101,11 @@ validation.validate birleşik katalog ve dört isteğe bağlı ilişki grafiğin
 
 etl/load/mongodb_schema.py içindeki validators() her çağrıda 18 bağımsız $jsonSchema tanımı üretir. İçe aktarma ve tanım üretimi sunucu bağlantısı gerektirmez. 5.5 sırasında 18 tanım sunucuya uygulandı. [18 koleksiyonun şeması](mongodb_schema.md)
 
-## 5.4–5.8 · 17 Aralık 2026
+## 5.4–5.8 · 18 Aralık 2026
+
+[Toplu katalog](mongodb_load.md) beş sıkıştırılmış IMDb arşivini tarar. Önce film seçimi yapılır, ardından Crew ve Principals ile kişi kimlikleri belirlenir. Name Basics yalnız bu kimlikler için çözülür. Wikidata bağlantıları isteğe bağlıdır. İşlenmiş yerel seçim ve tamamlanmış parti kimlikleri yeniden kullanılabilir. MongoDB içinde ilişki uçları ObjectId, dış kimlikler kendi kaynak biçimindedir. Kullanıcı koleksiyonları katalog akışının dışındadır.
+
+### Ayrı canlı karşılaştırma akışı
 
 [Komutlar ve veri akışı](mongodb_load.md) · Bağlantı ömrünü mongodb_connection, kurulum ve indeksleri mongodb_setup ile mongodb_indexes yönetir. catalogue mevcut kaynak ve dönüşüm modüllerini bir araya getirir. projection yalnızca doğrulanmış Wikidata alanlarını seçer. mongodb_loader yazmadan önce toplu kontrol yapar. mongodb_audit koleksiyonların tamamındaki referansları denetler. Çevrimiçi sorgular ve MongoDB yazımı ayrı seçeneklerdir.
 

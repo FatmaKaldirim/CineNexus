@@ -13,11 +13,15 @@ export function Heading({ children, to }) {
 
 export function MovieCard({ movie, detail }) {
   const path = artPath(movie, true)
+  const seed = [...movie.title].reduce((n, c) => (31 * n + c.codePointAt(0)) % 360, 0)
+  const rating = movie.ratings?.imdb_rating
   const subtitle = detail || [movie.release_year, ...(movie.genres ?? [])].filter(Boolean).join(' · ')
   return (
-    <Link className="movie-card" to={'/filmler/' + movie.id}>
+    <Link className={path ? 'movie-card' : 'movie-card title-card'}
+      style={path ? undefined : { '--tone': seed }} to={'/filmler/' + movie.id}>
       {path ? <img src={path} alt="" loading="lazy" /> :
-        <Film className="absolute right-8 top-8 text-white/30" size={54} />}
+        <Film className="reel" size={54} />}
+      {rating != null && <span className="card-score">IMDb {rating.toFixed(1)}</span>}
       <div className="card-caption">
         <h3>{movie.title}</h3>
         {subtitle && <p>{subtitle}</p>}

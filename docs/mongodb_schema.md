@@ -83,8 +83,8 @@ En az bir film kimliği gereklidir. İkisi varsa eşleşme kanıtı uygulamada d
 | Alan | BSON tipi | Zorunlu | Hedef veya sınır |
 |---|---|---|---|
 | name | string | Evet | En çok 512 karakter |
-| tmdb_id | int / long | Evet | ≥ 1 |
-| imdb_id | string | Hayır | En çok 512 karakter |
+| tmdb_id | int / long | Koşullu | ≥ 1, IMDb kimliği yoksa zorunlu |
+| imdb_id | string | Koşullu | nm ve en az yedi rakam, TMDb kimliği yoksa zorunlu |
 | wikidata_id | string | Hayır | En çok 512 karakter |
 | original_name | string | Hayır | En çok 512 karakter |
 | biography | string | Hayır | En çok 20000 karakter |

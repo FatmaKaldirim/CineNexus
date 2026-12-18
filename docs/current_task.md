@@ -2,6 +2,8 @@
 
 18 Aralık 2026 · Kullanıcı 5. aşamaya dönüşü, görev kaydının değiştirilmesini, gerçek verilerin toplanmasını ve yerel MongoDB'ye yüklenmesini onayladı. [Önceki aşamalar](progress.md)
 
+**8/8 tamamlandı.** [Testler ve gerçek sayılar](progress.md) · [Kullanım](mongodb_load.md) · [Sınırlamalar](known_issues.md)
+
 ## Görevin amacı
 
 Üç filmlik örnek sınırını kaldırmak, mevcut verileri koruyarak IMDb arşivlerinden oyuncuları, yönetmenleri, film bilgilerini ve doğrulanabilen isteğe bağlı kitap ve müzik bağlantılarını yüklemek. Katalog API'si ve arayüzde kullanımını doğrulamak.
@@ -14,12 +16,12 @@ Akışta TSV işleme, kaynak lisansları, kimlikle eşleştirme, kısmi benzersi
 
 - [x] 5.1 — MongoDB içerisinde CineNexus veri tabanını oluştur.
 - [x] 5.2 — [Collection yapılarını tasarla.](mongodb_collections.md)
-- [ ] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
-- [ ] 5.4 — PyMongo ile bağlantıyı kur.
-- [ ] 5.5 — İşlenen verileri MongoDB'ye kaydet.
-- [ ] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
-- [ ] 5.7 — Veri güncelleme mekanizmasını geliştir.
-- [ ] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
+- [x] 5.3 — [Veri tabanı şemasını belirle.](mongodb_schema.md)
+- [x] 5.4 — PyMongo ile bağlantıyı kur.
+- [x] 5.5 — İşlenen verileri MongoDB'ye kaydet.
+- [x] 5.6 — Benzersiz kayıt ve indeks yapılarını oluştur.
+- [x] 5.7 — Veri güncelleme mekanizmasını geliştir.
+- [x] 5.8 — [ETL sürecini otomatik çalıştırılabilir hale getir.](mongodb_load.md)
 
 ## Kullanıcının gerçekleştireceği işlemler
 

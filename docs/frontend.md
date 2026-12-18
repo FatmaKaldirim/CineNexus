@@ -37,11 +37,11 @@ npm.cmd run dev
 | [Film müzikleri](http://127.0.0.1:5173/muzikler) | Albümleri ya da sanatçıları arayın. Varsa baskı ve parça sırası görünür. Bu ekran müzik bilgilerini sunar. |
 | [Arama](http://127.0.0.1:5173/arama) | Masaüstünde `/` ile arama kutusuna geçin. `yuzuk` yazıp Enter'a basın. Sonuçları kayıt türüne göre daraltın. Telefonda büyüteç aynı aramayı açar. |
 
-Listeler 12 kayda kadar sayfalanır. Arama, filtre ve sayfa seçimi adres çubuğunda tutulur. Yıl sınırları, IMDb alt puanı, tür, dil, ülke, yönetmen ve oyuncu birlikte kullanılabilir. Sıralama film adına, vizyon yılına, süreye veya iki kaynağın puanlarına göre yapılır. Belirli bir yılı seçmek için iki yıl alanına da aynı değeri girin. Kişi filtreleri her görev için ilk 100 kaydı gösterir.
+Listeler 12 kayda kadar sayfalanır. Arama, filtre ve sayfa seçimi adres çubuğunda tutulur. Yıl sınırları, IMDb alt puanı, tür, dil, ülke, yönetmen ve oyuncu birlikte kullanılabilir. Sıralama film adına, vizyon yılına, süreye veya iki kaynağın puanlarına göre yapılır. Belirli bir yılı seçmek için iki yıl alanına da aynı değeri girin. Varsayılan sıralama IMDb oy sayısına göre azalandır. Oyuncu veya yönetmen adını yazarak sonuçları daraltın ve eşleşen ilk 100 kişi arasından seçim yapın.
 
 ## Kaynak ve sınırlar
 
-- [Üç filmlik yerel katalog](mongodb_load.md) Wikidata kayıtlarını sunar. Yönetmenlerin profil bağlantıları vardır. Oyuncu, albüm baskısı ve parça bilgileri boş olabilir. Eksik vizyon yılı, tür veya puan üzerinden yapılan filtreleme sıfır sonuç verebilir.
+- [25.000 filmlik yerel katalog](mongodb_load.md) kişisel kullanım için IMDb ve Wikidata bilgilerini sunar. Oyuncular filmden profile ve profilden filmografiye bağlıdır. Bilinmeyen görseller yerine başlık ve puan gösterilir.
 - Dört [temsili görsel](frontend_visuals.md) ve üç kısa tanıtım yazısı arayüzün editoryal içeriğidir. [Görsel eşlemesi](../frontend/src/catalogue.js) TMDb numarasına göre yapılır. API'de film özeti olduğunda o metin kullanılır. Seçki yalnızca API'nin döndürdüğü filmlerden oluşur. Görseli bulunmayan filmler kendi başlıklarıyla gösterilir.
 - Kayıt bulunamadığında veya istek başarısız olduğunda okunabilir bir bildirim gösterilir. Ağ hatalarında **Yeniden dene** kullanılabilir. Tarayıcı doğrudan MongoDB'ye veya harici film servislerine bağlanmaz.
 

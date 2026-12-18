@@ -1,4 +1,4 @@
-"""Opt-in HTTP checks against the local three-film catalogue from stage 5."""
+"""Opt-in HTTP checks against the local IMDb/Wikidata catalogue from stage 5."""
 
 import hashlib
 import os
@@ -24,7 +24,7 @@ def _fingerprint(db):
     return digest.digest()
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def api(pytestconfig):
     if (pytestconfig.getoption("markexpr").strip() != "backend_local"
             or os.environ.get("CINENEXUS_BACKEND_TEST") != "1"):
@@ -47,6 +47,13 @@ def test_real_graph(api):
     assert any(a["wikidata_id"] == "Q7934" for a in book["authors"])
     assert any(link["artist"] for link in movie["music"])
     assert any(link["soundtrack"] for link in movie["music"])
+    lead = next(c for c in movie["credits"] if c["role"] == "cast" and "Paul" in (c["character"] or ""))
+    actor = api.get(BASE + "/actors/" + lead["person"]["imdb_id"]).json()
+    assert any(c["movie"]["id"] == movie["id"] for c in actor["credits"])
+    actors = api.get(BASE + "/actors", params={"q": actor["name"]}).json()
+    assert any(row["id"] == actor["id"] for row in actors["items"])
+    movies = api.get(BASE + "/movies", params={"actor_id": actor["id"], "page_size": 100}).json()
+    assert any(row["id"] == movie["id"] for row in movies["items"])
 
 
 def test_real_filters_and_pagination(api):
@@ -57,7 +64,7 @@ def test_real_filters_and_pagination(api):
     pages = [api.get(BASE + "/movies", params={"page_size": 1, "page": p}).json()
              for p in (1, 2, 3)]
     assert len({page["items"][0]["id"] for page in pages}) == 3
-    assert all(page["total"] >= 3 for page in pages)
+    assert all(page["total"] >= 10000 for page in pages)
     assert api.get(BASE + "/search", params={"q": ".*"}).json()["total"] == 0
 
 
